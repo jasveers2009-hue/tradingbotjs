@@ -4601,3 +4601,75 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-11-30 -- Pre-market Research (run inline during market-open; no entry existed for today)
+
+### Tooling Note
+No scheduled routine (pre-market, market-open, midday, daily-summary) has
+committed to this repo since the Nov 19 EOD snapshot (last commit
+0157089, Fri Nov 20 00:17 UTC) -- an 8 calendar-day / ~7 trading-day gap
+spanning the Thanksgiving week through today. No research log entry
+existed for today, so this research was run inline per CLAUDE.md STEP 1
+before any trade consideration. **Recommend urgent human review of the
+scheduler/trigger config** -- this is a longer silent gap than any
+previously flagged (Oct 21; Nov 2-3; Nov 6; Nov 10; Nov 16).
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: none (confirmed live via `alpaca.sh positions` -- empty)
+- Open orders: none (confirmed live via `alpaca.sh orders` -- empty)
+- balance_asof: 2026-11-27 (last live Alpaca update)
+
+### Market Context
+- Perplexity: HTTP 401 again -- now unresolved since Oct 30 (31 calendar
+  days), every scheduled research run in that span degraded. Confirmed
+  `PERPLEXITY_API_KEY` present in environment; persistent 401 across a
+  full month strongly indicates a revoked/invalid key, not a transient
+  outage. **Recommend rotating `PERPLEXITY_API_KEY` as a continuing,
+  now-urgent priority.**
+- WebSearch fallback (3 queries: futures/VIX, WTI/Brent, catalysts/econ
+  calendar) returned **no Nov-30-2026-dated results for any of the
+  three** -- only stale Oct/undated snippets (e.g. Oct 28 Brent
+  $115.11/WTI $101.65; Nov 9 "quiet week" recap). No usable today-dated
+  VIX, futures, oil, or catalyst read.
+- Sector momentum: no fresh read: last confirmed figures remain the
+  mid-August Energy (XLE) #1 / Technology (XLK) #2 YTD ranking, now over
+  3 months stale.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; nothing actionable extracted given total lack of
+  today-dated data.
+
+### Trade Ideas
+None. No confirmed today-dated market data of any kind (no VIX, no
+futures, no oil, no catalyst, no econ calendar) survived verification --
+nothing to size a position against, let alone a single-name catalyst
+with entry/stop/target.
+
+### Risk Factors
+- Research pipeline fully dark for a 31-day / ~20-consecutive-trading-
+  session span (Perplexity 401/403 unresolved since Oct 30) and the
+  WebSearch fallback also failed to surface anything today-dated --
+  first time both channels have come up completely empty.
+- Scheduler gap (no routine commits since Nov 19/20) means today's
+  market-open run may be the first fresh check-in after an ~8-day blind
+  spot; live Alpaca pull confirms no positions opened and equity
+  unchanged in that time, so no risk materialized, but this needs human
+  attention on the automation itself, not just the market.
+
+### Decision
+**HOLD.** No trades. Rationale: (1) zero open positions, zero open
+orders -- nothing to manage, no urgency; (2) both research channels
+(Perplexity and WebSearch fallback) returned zero confirmed today-dated
+market data -- no basis to evaluate any catalyst, let alone size a
+trade; (3) patience > activity. Trades this week: 0/3 (new week).
+Forty-seventh consecutive session with zero positions since launch
+(~11 weeks, since Sept 16).
+
+### Market-Open Reassessment (live data re-pull)
+Re-pulled `alpaca.sh account` / `positions` / `orders` at market-open:
+unchanged from pre-market (equity $100,000, no positions, no orders).
+No new information available to revisit the HOLD above. No orders
+placed; `validate_trade.sh` not invoked (no trade candidate to gate).
