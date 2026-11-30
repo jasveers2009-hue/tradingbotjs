@@ -382,3 +382,7 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-11-30 12:15 UTC (fallback -- no notification channel configured)
+Pre-market : HOLD, 0 positions, equity $100k unchanged. Perplexity still down (401, ~25 sessions). FLAG: scheduled pipeline logged nothing for 11 days (Nov 19->30, 6 sessions skipped) -- no P&L impact but worth checking why runs stopped firing.
