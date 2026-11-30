@@ -4601,3 +4601,91 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-11-30 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-11-27)
+
+### Market Context
+- WTI / Brent: Unconfirmed for today. Perplexity failed again (HTTP 401,
+  curl exit 22 -- see Risk Factors, now a ~25th consecutive degraded
+  session). WebSearch fallback found no Nov-30-dated print; most recent
+  figures surfaced are Oct 28 (Brent ~$115.11, WTI ~$101.65) and Oct 15
+  (Brent ~$104.54, WTI ~$95.15) -- over a month stale and internally
+  conflicting across sources. Oil remains unreliable for today.
+- S&P 500 futures / VIX: No confirmed today print for either. WebSearch
+  surfaced nothing newer than scattered mid-2026 data (a Jul 14 VIX
+  positioning snapshot, undated ES futures notes) -- both unusable for
+  a pre-market decision.
+- Today's catalysts: No reliable Nov-30, 2026-dated catalyst list
+  surfaced. WebSearch results were dominated by Nov/Dec 2025 market-wrap
+  filler (a "Nasdaq snaps 7-month win streak" piece, a Dec 2025 Bitcoin
+  selloff story) that is a year stale and not applicable to today.
+- Earnings before open: No usable today-dated before-open list surfaced
+  via WebSearch fallback (Perplexity down). Nothing actionable to size
+  pre-market from this.
+- Economic calendar: One third-party calendar (fedratecalc, checked Aug
+  2026) lists JOLTS for Tue Dec 1 2026 (10:00am ET) and the next FOMC
+  rate decision for the Dec 8-9 meeting -- neither is today. No
+  confirmed CPI/PPI/jobs print lands today; nothing found that argues
+  for or against sizing risk this session specifically.
+- Sector momentum: No current reading found. WebSearch returned
+  conflicting YTD snapshots spanning Feb-Jul 2026 (Energy leading early,
+  Tech catching up mid-year, Energy regaining short-term momentum in
+  late July) -- 4+ months stale and too conflicting to act on. Energy
+  and Technology remain the nominal watchlist pending a fresh read.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only corroborated/dated factual snippets used
+  above, with staleness and conflicts flagged throughout.
+
+### Trade Ideas
+No new entries pre-market. No current, today-dated single-name catalyst
+in either watchlist sector (Energy, Technology) surfaced via Perplexity
+(down) or WebSearch fallback (stale/unusable). Nothing actionable to
+size pre-market.
+
+### Risk Factors
+- Research pipeline degraded for a **~25th consecutive scheduled
+  trading-day run** (unresolved since Oct 30, now 31 calendar days):
+  11 sessions of HTTP 403, then repeated HTTP 401 (curl exit 22) since.
+  `PERPLEXITY_API_KEY` confirmed present in environment. Recommend
+  human verification/rotation of the key as a continuing priority.
+- **Logging/commit gap:** no pre-market research or EOD snapshot entry
+  was committed between Nov 19 (Day 46, Thursday) and today, Nov 30 --
+  11 calendar days / 6 trading sessions (Nov 20, 23, 24, 25, 27-half-day;
+  Nov 26 was Thanksgiving, market closed) with zero scheduled-workflow
+  commits to memory/. This is a larger gap than the prior single-day
+  EOD-skip pattern previously flagged (Oct 21, Nov 2-3, 6, 10, 16, 18) --
+  the entire scheduled pipeline appears to have been silent for over a
+  week, not just the EOD leg. Live Alpaca data confirms equity was
+  unchanged at $100,000.00 throughout (balance_asof 2026-11-27), so
+  there is no P&L impact, but this is a notification-worthy operational
+  gap and is flagged to the human below.
+- Market-data search (both Perplexity and WebSearch) is returning
+  results no fresher than roughly August 2026 for several query types
+  (VIX, sector momentum, market wraps) -- suggests a broader staleness
+  issue beyond just the Perplexity credential, worth separate review.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted (flagged above where stale/unconfirmed).
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders -- nothing to manage, no urgency; (2) primary research
+(Perplexity, HTTP 401, ~25th consecutive degraded run) still down;
+WebSearch fallback found no single-name catalyst with confirmed
+before-open timing and a documented entry/stop/target in either
+watchlist sector, and broader market data (futures, VIX, sector
+momentum) returned nothing fresher than mid/late-summer 2026; (3)
+patience > activity. Trades this week: 0/3 (new week). Live account
+data confirms no drift in equity ($100,000.00) across the 11-day
+logging gap. Sending a ClickUp notification despite no held
+positions/no broken thesis/no geopolitical event, because the scheduled
+pipeline itself went silent for 6 trading sessions -- that is an
+operational issue the human needs to see, distinct from routine
+Perplexity-outage status notes.
