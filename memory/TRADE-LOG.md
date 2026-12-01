@@ -443,3 +443,26 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 1 -- EOD Snapshot (Day 53, Tuesday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-11-30). No trades today.
+Trades this week: 0/3. **Note:** no EOD snapshot was logged for Nov 20,
+23, 24, 25, 27, or 30 (Days 47-52) -- the largest gap yet in the
+recurring daily-summary skip pattern previously flagged for Oct 21, Nov
+2-3, Nov 6, Nov 10, Nov 16, and Nov 18 (seven consecutive missed trading
+days / 12 calendar days this time, vs. single-day gaps before). Live
+account data (`balance_asof` 2026-11-30) confirms equity was unchanged at
+$100,000.00 across the entire gap, so Day P&L above is computed against
+the last confirmed snapshot (Nov 19) with no P&L impact. The research
+log also shows no entries since Nov 19 -- the research pipeline
+(pre-market/midday workflows), not just daily-summary, appears to have
+stopped running entirely over this stretch. Strongly recommend human
+review of why the scheduled routines stopped firing or committing for
+nearly two calendar weeks. Perplexity research pipeline was still down
+as of the last logged research entry (HTTP 401, fifteenth consecutive
+degraded run as of Nov 19) -- status since then unconfirmed. Energy and
+Technology remain the top-momentum watchlist sectors pending a
+non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
