@@ -382,3 +382,13 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-02 20:17 UTC (fallback -- no notification channel configured)
+EOD Dec 2
+Portfolio: $100,000.00 (0.0% day, 0.0% phase)
+Cash: $100,000.00
+Trades today: none
+Open positions: none
+Note: 7-session EOD gap (Nov20-Dec1), longest yet. Zero trades in 11wks.
+Tomorrow: watch Energy/Tech for catalyst; recommend review of scheduler gap
