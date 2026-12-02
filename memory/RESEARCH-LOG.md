@@ -4601,3 +4601,96 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-02 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-01)
+
+### Market Context
+- WTI / Brent: Unconfirmed for today. Perplexity failed again (HTTP 401,
+  curl exit 22 -- see Risk Factors, now unresolved since Oct 30 / over a
+  month). WebSearch fallback found no Dec-2-dated print; newest confirmed
+  figure is Brent at $115.13/bbl on Oct 27, now 36 days stale, against an
+  undated/stale $90-116/bbl spread across other sources. Oil remains
+  unreliable for today.
+- S&P 500 futures: No confirmed today-dated print. Newest result is an
+  Oct 26 premarket note (modest gains, Anthropic IPO-filing chatter) --
+  36 days stale, not a current read.
+- VIX: No confirmed today print. Live quote pages returned no dated
+  value; one undated Investing.com snapshot showed 19.30 with no
+  timestamp. Last reliably dated figure on file remains FRED's Nov 13
+  close of 19.30. Vol regime unconfirmed current (now 19 calendar days
+  stale on top of the prior gap).
+- Today's catalysts: No reliable Dec-2-2026 catalyst list surfaced --
+  nearly all results were Dec 2, **2025** coverage (Fed cut odds,
+  BoJ-hike watch, CRWD/MRVL/PSTG earnings, WBD bidding war), explicitly a
+  year stale and not used.
+- Earnings before open: No usable Dec 2, 2026 before-open calendar
+  surfaced. Search returned only 2023 archives and future-dated (2027)
+  Earnings Whisper pages -- nothing actionable pre-market.
+- Economic calendar: No CPI/PPI today per BLS schedule (Nov CPI due Dec
+  10, Nov PPI due Dec 15). November jobs report (Employment Situation)
+  lands Fri Dec 4, 8:30am ET -- not today but close; avoid sizing into
+  risk this close to a jobs print. Today's only confirmed BLS releases
+  are County/Metro-area employment data (10:00am ET, low-impact). No
+  confirmed FOMC date/outcome found for December.
+- Sector momentum: No current reading found; most recent dated figures
+  are from Aug 2026 (mixed/conflicting -- one source has Energy/
+  Healthcare/Materials/Financials leading into Aug, another lists Energy
+  +30.7% YTD vs. Tech +8.1% YTD, undated). Treat as stale/unconfirmed;
+  directionally still consistent with Energy as prior sessions' #1
+  momentum sector, but confidence is low given the data gap.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only corroborated/dated factual snippets used
+  above, with staleness and conflicts flagged throughout.
+
+### Trade Ideas
+No new entries pre-market. No single-name catalyst in either watchlist
+sector (Energy, Technology) surfaced with confirmed before-open timing
+and a documented entry/stop/target. Nothing actionable to size
+pre-market.
+
+### Risk Factors
+- Research pipeline remains degraded: Perplexity HTTP 401 (curl exit
+  22), unresolved since Oct 30 -- now 33+ calendar days. `PERPLEXITY_API_KEY`
+  confirmed present in environment, so this reads as a revoked/invalid
+  credential, not a transient issue. Recommend human verification/
+  rotation as a continuing priority.
+- **Logging gap:** no RESEARCH-LOG or TRADE-LOG entries exist between
+  Nov 19 and today (Dec 2, 2026) -- roughly two weeks with no recorded
+  pre-market/EOD runs, continuing the recurring daily-summary/routine
+  gap pattern flagged repeatedly in prior entries (Oct 21, Nov 2-3, Nov
+  6, Nov 10, Nov 16, Nov 18). Live account data (balance_asof 2026-12-01)
+  confirms equity held flat at $100,000.00 across the gap, so no P&L
+  impact, but recommend human review of why scheduled routines keep
+  failing to fire/commit.
+- Vol regime, oil, futures, and sector momentum all unconfirmed current
+  (19-36+ days stale depending on series) -- no fresh read to size risk
+  against.
+- November jobs report lands Fri Dec 4 -- avoid sizing into new
+  positions this close to a major data print.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted (flagged above where stale/unconfirmed).
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders -- nothing to manage, no urgency; (2) primary research
+(Perplexity, HTTP 401, unresolved 33+ days) still down; WebSearch
+fallback found no single-name catalyst with confirmed before-open timing
+and a documented entry/stop/target in either watchlist sector; (3)
+market context (VIX, oil, futures, sector momentum) is stale/unconfirmed
+across the board, compounded by a ~2-week logging gap; (4) November jobs
+report lands in 2 days -- no reason to rush into new risk; (5) patience
+> activity. Trades this week: 0/3. Flagging the Perplexity API failure
+for human review again -- now over a month unresolved; recommend
+checking/rotating `PERPLEXITY_API_KEY` as a priority. Also flagging the
+Nov 19 -> Dec 2 logging gap for human review. No urgent ClickUp
+notification -- no held positions, no broken thesis, no confirmed major
+geopolitical event; sending a routine status note only per the
+continuing Perplexity failure streak and the logging gap.
