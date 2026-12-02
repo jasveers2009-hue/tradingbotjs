@@ -443,3 +443,23 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 2 -- EOD Snapshot (Day 54, Wednesday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-01). No trades today.
+Trades this week: 0/3. Fifty-fourth consecutive session with zero
+positions since launch (~11 weeks, since Sept 16). **Note:** no EOD
+snapshot was logged for Nov 20, 23-25, 27, or 30, or Dec 1 (Days 47-53,
+Fri/Mon-Wed/Fri/Mon/Tue) -- same recurring daily-summary gap pattern
+previously flagged repeatedly since Oct 21; live account data
+(`balance_asof` 2026-12-01) confirms equity was unchanged at $100,000.00
+across the entire gap, so Day P&L above is computed against the last
+confirmed snapshot (Nov 19) with no P&L impact. Strongly recommend human
+review of the daily-summary scheduled task -- this is now a seven-session
+gap, the longest yet, and the pattern has repeated roughly a dozen times
+since launch without resolution. Energy and Technology remain the
+top-momentum watchlist sectors pending a non-extended, non-whipsaw,
+non-headline-dependent single-name catalyst. Account still shows zero
+trades placed in ~11 weeks of operation.
