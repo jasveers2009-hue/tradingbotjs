@@ -382,3 +382,7 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-03 12:15 UTC (fallback -- no notification channel configured)
+Pre-market 2026-12-03: HOLD, no positions, no trades. Flagging: (1) Perplexity API still 401, 34 days unresolved -- rotate key; (2) 8-trading-day gap in this routine's own commits (Nov19->Dec3) -- check scheduler. Equity unchanged 00,000.
