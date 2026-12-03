@@ -4601,3 +4601,109 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-03 -- Pre-market Research (Day 55, Thursday)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-02)
+
+### Market Context
+- WTI / Brent: Unconfirmed for today. Perplexity failed again (HTTP 401
+  -- see Risk Factors). WebSearch fallback found no Dec-3-dated print;
+  sources conflict sharply and are stale -- an Oct 28 post cited Brent
+  $115.11 / WTI $101.65 (post-market, non-final), while an undated
+  oilprice.com page shows Brent ~$83.05 with no capture date. Oil is
+  unreliable for today; do not size off either figure.
+- S&P 500 futures / VIX: No confirmed today print. Last corroborated
+  data points: Nov 25 tech/AI-worry selloff (S&P futures ~-2%, Nasdaq
+  100 futures ~-3.3%, VIX topped 30 intraday); Nov 27 rebound on
+  tariff-relief optimism (S&P futures +1.66% to ~7,315, VIX eased to
+  26.80, December VIX futures 23.73). One source described a
+  "high-vol bear regime" with the futures curve in backwardation as of
+  Nov 27. No read since then -- now 4 trading days stale. Treat current
+  vol regime as elevated/unconfirmed, not calm.
+- Today's catalysts: No reliable Dec-3-dated catalyst surfaced via
+  WebSearch fallback. Nothing actionable found.
+- Earnings before open: No confirmed Dec-3 earnings calendar surfaced.
+  Nothing actionable pre-market.
+- Economic calendar: No CPI/PPI/FOMC today. Confirmed-ish schedule from
+  WebSearch (cross-check before acting): November jobs report tomorrow,
+  Fri Dec 4, 8:30am ET -- high-impact, argues against sizing into new
+  risk today. FOMC decision next week (one source: Dec 9, 2pm ET after
+  a Dec 8-9 meeting; another source: Dec 7 -- exact date unconfirmed,
+  treat as live risk next week). CPI Dec 10, PPI Dec 15, PCE Dec 23 per
+  the same unconfirmed calendar.
+- Sector momentum: No current reading found. 2026 YTD leadership has
+  rotated hard per stale snapshots: Energy led early (~Q1-Q2), Energy
+  vs. Technology flipped mid-year, and the latest semi-reliable point
+  (First Trust, as of Jul 31) shows Technology as the largest-weighted/
+  best-performing sector (~36.6% YTD) with no Energy figure given in
+  that snapshot. Over 4 months stale and unconfirmed against the
+  Nov 25 vol spike -- do not treat as current sector ranking.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only corroborated/dated factual snippets used
+  above, with staleness and conflicts flagged throughout.
+
+### Trade Ideas
+No new entries pre-market. No single-name catalyst in either
+historically-tracked watchlist sector (Energy, Technology) surfaced
+with confirmed before-open timing and a documented entry/stop/target.
+Nothing actionable to size pre-market.
+
+### Risk Factors
+- **Operational gap:** no pre-market research entry was logged between
+  2026-11-19 (Day 46) and today (Day 55) -- an 8-trading-day gap with
+  no commits to this log at all (confirmed via `git log` on
+  memory/RESEARCH-LOG.md: last commit before today was Nov 19). This is
+  materially larger than the single-day EOD-snapshot gaps flagged
+  repeatedly in prior entries. Account equity is confirmed unchanged at
+  $100,000.00 (balance_asof 2026-12-02) so there is no P&L impact, but
+  the scheduled routine itself appears to have not fired or not
+  completed for over a week. Recommend human review of the scheduler/
+  trigger for this routine.
+- Research pipeline still degraded: Perplexity returned HTTP 401 on all
+  seven queries today (`PERPLEXITY_API_KEY` confirmed present in
+  environment). Unresolved since Oct 30 (now 34 calendar days, first as
+  403 then as 401) across every session that has actually run.
+  Recommend checking/rotating `PERPLEXITY_API_KEY` as a continuing
+  priority -- now a multi-week-old credential failure, not transient.
+- Vol regime last confirmed elevated (VIX topped 30 intraday Nov 25,
+  eased to 26.80 Nov 27, "high-vol bear regime" per one source) with no
+  read since -- 4 trading days stale. Treat current level as
+  unconfirmed but likely still elevated versus pre-Nov-5 baseline.
+- Oil price sources remain sharply conflicting and stale -- unreliable
+  until corroborated by a live source.
+- November jobs report tomorrow (Dec 4, 8:30am ET) -- high-impact print
+  argues against sizing into new risk today, one session ahead of it.
+- FOMC decision next week (date unconfirmed, Dec 7 vs Dec 9 across
+  sources) -- added event risk to resolve before increasing exposure.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted (flagged above where stale/unconfirmed).
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions,
+zero open orders -- nothing to manage, no urgency; (2) primary research
+(Perplexity, HTTP 401, now 34 calendar days unresolved) still down;
+WebSearch fallback found no single-name catalyst with confirmed
+before-open timing and a documented entry/stop/target in either
+watchlist sector; (3) November jobs report lands tomorrow morning --
+no reason to size into new risk the session before a high-impact print;
+(4) vol regime last confirmed elevated (VIX >30 intraday Nov 25, 26.80
+Nov 27) and unconfirmed since -- treat as still elevated, not calm;
+(5) an 8-trading-day gap in this routine's own execution/commits means
+the market picture is less fresh than usual, an added reason for
+caution until a human confirms the scheduler is healthy; (6) patience >
+activity. Trades this week: 0/3. Day 55 since launch (~12 weeks, since
+Sept 16), still zero open positions on every day confirmed via live
+Alpaca data. Flagging two items for human review: (a) the Perplexity
+API key failure, now 34 calendar days unresolved across every session
+that has run; (b) the 8-trading-day gap in this routine's own
+commits/execution between Nov 19 and today -- recommend checking the
+scheduler/trigger config for this routine. Sending a non-urgent ClickUp
+notification covering both items -- no held positions, no broken
+thesis, no confirmed major geopolitical event requiring urgent escalation.
