@@ -382,3 +382,17 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-04 20:18 UTC (fallback -- no notification channel configured)
+EOD Dec 04
+Portfolio: $100,000.00 (0.00% day, 0.00% phase)
+Cash: $100,000.00
+Trades today: none
+Open positions: none
+Note: EOD/research commits have NOT reached main since Nov 19 -- root
+cause found: repo's allow_auto_merge is OFF, so every PR since #108 has
+been left open (36+ PR backlog, #106-#131). Recommend enabling auto-merge
+in repo settings and reconciling the backlog.
+Tomorrow: continue holding pending a clean single-name catalyst in
+Energy/Technology.
