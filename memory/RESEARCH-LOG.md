@@ -4601,3 +4601,103 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-04 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-03)
+
+### Pipeline Gap -- Flagged for Human Review
+- **No scheduled routine ran or committed for ~2 weeks.** Last commit to
+  this repo (any memory file) was the Nov 19 EOD snapshot
+  (`0157089`, Nov 20 00:47 local). No pre-market, market-open, midday,
+  EOD, or weekly-review entries exist for Nov 20 - Dec 3 -- roughly 10
+  trading days with zero automated activity, not just a Perplexity
+  outage. Live account data (`balance_asof` 2026-12-03) confirms equity
+  unchanged at $100,000.00 with no positions/orders across the gap, so
+  no capital was at risk, but the automation pipeline itself appears to
+  have stopped firing entirely for two weeks. Recommend human check of
+  the scheduled-task/trigger configuration for this repo's routines.
+- Perplexity still failing (HTTP 401, curl exit 22) on all 6 queries run
+  today -- same credential issue flagged repeatedly since Oct 30 (now
+  35 calendar days). WebSearch fallback used throughout.
+
+### Market Context (WebSearch fallback -- Perplexity 401 on all queries)
+- WTI / Brent: No confirmed Dec-4-dated print. Most recent dated point
+  found is Dec 1: WTI settled $86.41/bbl (+4.9%) on renewed Strait of
+  Hormuz shipping attacks -- 3 days stale, not a today read.
+- S&P 500 futures: No confirmed today print surfaced; search results
+  returned no Dec-4-2026 premarket coverage.
+- VIX: No confirmed today print. Last corroborated point is a Cboe
+  weekly note (week of 11/30) saying VIX fell but options market isn't
+  buying the rebound -- no level given. An undated/unconfirmed snippet
+  referenced VIX touching 40 / closing 35.9 around Nov 20 (a spike), but
+  that is 2 weeks stale and unconfirmed as current. Vol regime unknown
+  for today -- treat as elevated-risk/unconfirmed, not calm.
+- Today's catalysts: No Dec-4-2026 dated market wrap found. Most recent
+  dated item is Dec 1: Fed in blackout period ahead of Dec 8-9 FOMC
+  meeting; Fed Vice Chair Bowman testified before a House committee
+  that day (stale, not today).
+- Earnings before open: Digrin's Dec 4, 2026 calendar lists 9 reports,
+  0 confirmed before-open, all marked "time TBD" -- nothing actionable.
+- Economic calendar: No confirmed Dec-4 CPI/PPI/jobs print; most sources
+  returned were 2025-dated or described the Dec 8-9 FOMC meeting next
+  week. Weekly jobless claims typically Thursday 8:30am ET -- yesterday,
+  not today; no confirmed today release.
+- Sector momentum: No current (Dec) reading found. Most recent dated
+  figures are through 8/4/26 (FT Portfolios) and H1 2026 (Fidelity:
+  Tech +27.3% YTD vs Energy +20.9% YTD through June 30) -- both stale
+  by 4-5 months. Energy led early 2026; Tech had caught up/passed by
+  midyear per Fidelity -- current ranking unconfirmed.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only dated/corroborated snippets used above, with
+  staleness flagged throughout.
+
+### Trade Ideas
+None. No single-name catalyst in either watchlist sector (Energy,
+Technology) surfaced with confirmed before-open timing and a documented
+entry/stop/target. Nothing actionable to size pre-market.
+
+### Risk Factors
+- **Automation pipeline silent for ~2 weeks** (see above) -- the larger
+  risk today is operational, not market: confirm all scheduled routines
+  are actually firing before relying on this log for same-day decisions.
+- Perplexity research pipeline down (HTTP 401, curl exit 22) across all
+  6 queries today -- now 35 calendar days unresolved since Oct 30.
+  `PERPLEXITY_API_KEY` confirmed present in environment; recommend
+  rotating/checking the key as a continuing priority.
+- VIX/vol regime unconfirmed for today; last known reference point (a
+  stale, unconfirmed ~35-40 spike reported around Nov 20) argues for
+  caution, not complacency, until a current read is confirmed.
+- Oil, futures, and sector-momentum data are all stale (3 days to 5
+  months) and partially conflicting across sources -- none reliable for
+  sizing a trade today.
+- FOMC meeting (not just minutes) is Dec 8-9, inside the next 4 trading
+  days -- argues against initiating new risk this week pending more
+  clarity.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted above.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders -- nothing to manage, no urgency; (2) primary research
+(Perplexity, HTTP 401) still down across all queries; WebSearch fallback
+found no single-name catalyst with confirmed before-open timing and a
+documented entry/stop/target in either watchlist sector; (3) today's
+market/VIX/economic data is stale or unconfirmed, with FOMC only 4
+trading days out; (4) the ~2-week total automation gap means recent
+market history is not reliably tracked in this log -- a reason for
+extra caution, not for rushing a trade to "catch up"; (5) patience >
+activity. Trades this week: 0/3 (no trade markers exist anywhere in
+memory/TRADE-LOG.md since launch -- zero trades placed in ~11 weeks).
+Flagging two issues for human review: (a) the automation pipeline did
+not run for ~2 weeks (Nov 20 - Dec 3) -- please check the scheduled-task
+configuration; (b) Perplexity API still failing with HTTP 401, now 35
+calendar days -- please rotate/check the key. Sending a notification
+this run given the severity of the pipeline gap, despite no held
+positions or broken thesis.
