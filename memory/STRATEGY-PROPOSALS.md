@@ -352,4 +352,100 @@ the following trading day).
 Nov 9, and Nov 11 (each flags the preceding gap), plus this week's two new
 gaps (Nov 10, Nov 12) noted in memory/WEEKLY-REVIEW.md's 2026-11-13 entry.
 
+**Status:** pending human review (operational fix, not a rule change) --
+**superseded 2026-12-04: the actual root cause was never the scheduler.
+See the CRITICAL merge-backlog entry below.**
+
+## 2026-12-04 -- Proposed by weekly-review (operational, CRITICAL -- root cause of every "scheduler gap" found: auto-merge is disabled)
+
+**Current state:** Every "EOD-commit gap," "weekly-review gap," and the
+apparent "total pipeline blackout" flagged in nearly every review since
+Oct 21 (including this file's own 11/06, 11/13, 11/20, and 11/27 entries)
+was misdiagnosed. The scheduled triggers and workflows have run correctly
+and on schedule every trading day since launch (Sept 16) -- confirmed via
+`gh api .../pulls?state=open`, which shows a properly-formed, properly
+committed PR for every single session. The actual failure: this repo's
+GitHub setting `allow_auto_merge` is `False` (confirmed via
+`gh api repos/jasveers2009-hue/tradingbotjs`), so `gh pr merge --auto`
+(STEP 7/8 of every workflow) fails every single time, with no exception.
+Each routine's own documented fallback ("leave the PR open, note it in
+the final summary") then triggers silently -- but since no human reads
+an unattended run's transcript, these notes accumulated unseen for
+2.5 months. Result: **37 open, unmerged PRs on `origin`** as of this
+review (#15, #18, #20, #23, #30, #32, #56, #79, #82, #89, #106-#132),
+the oldest dated 2026-09-23. `main`'s memory/*.md files are missing up
+to 2.5 months of research/trade history in places, even though every
+day's actual research and decisions were made correctly and on time.
+
+**Proposed change:** Not a TRADING-STRATEGY.md change. Two independent
+fixes needed, either is sufficient on its own, both are recommended:
+1. A human (repo admin) enables "Allow auto-merge" in the repository's
+   GitHub settings (Settings -> General -> Pull Requests), so future
+   `gh pr merge --auto` calls succeed instead of silently failing.
+2. A human clears the current 37-PR backlog by merging them in
+   chronological order (oldest first -- they are mostly sequential
+   appends to the same memory files, so merging out of order risks
+   avoidable conflicts). This session attempted the bulk merge directly
+   and was blocked by its own safety controls, which treat a 37-PR
+   bulk-merge-and-delete-branch operation as too large to perform
+   unattended without a human's explicit go-ahead -- correctly, in this
+   reviewer's judgment, given no human was watching this run. A human
+   should either approve and re-run that cleanup with an agent, or merge
+   the backlog by hand.
+Until (1) is fixed, this will keep recurring even after the backlog is
+cleared -- every future day's PR will again sit unmerged.
+
+**Evidence:** `gh api repos/jasveers2009-hue/tradingbotjs` shows
+`allow_auto_merge: false`. `gh api repos/.../pulls?state=open` lists all
+37 PRs above, each with `mergeable: true` / `mergeable_state: clean`
+against its base at query time. Diffed all 27 PRs from the most recent
+backlog window (#106-#132) for `<!-- TRADE side=buy`markers: none found.
+Live `alpaca.sh account`/`positions` pulls this run confirm the account
+has been flat ($100,000.00, zero positions) the entire time -- no
+reconciliation risk, this is an audit-trail problem only.
+
+**Status:** pending human review -- top priority, operational fix, not a
+rule change.
+
+## 2026-12-04 -- Proposed by weekly-review
+
+**Current rule:** Same as every prior escalation since 9/25 -- Entry
+Checklist ("Specific catalyst? Sector in momentum? Stop level? Target?"),
+"never within 3% of current price," and the 75-85% deployment target.
+All prior proposals remain unapplied.
+
+**Proposed change:** Continued escalation; no new mechanism beyond the
+options already on the table since 10/23. New evidence this cycle: the
+11/13-12/03 stretch produced the sharpest round trip of the whole
+challenge window -- a confirmed -8.61% single week (11/13->11/20), a
+confirmed +5.6% rebound the very next week (11/20->11/27, best week
+since April 2025), then a calmer +1.5%-ish drift into 12/03. Net over
+the full three weeks: roughly -2%, so the flat posture is still net
+ahead cumulatively, but only because the crash outweighed the rebound --
+a reminder that the all-or-nothing posture is not a reliable one-sided
+hedge, just whichever side happened to be larger this time.
+
+**Evidence:** Twelve consecutive weeks since launch (9/16-9/18 through
+11/30-12/4), 0% capital deployed against the 75-85% target throughout,
+with Energy and Technology holding the top momentum-sector slots
+essentially the entire time without a single qualifying entry.
+
+**Status:** pending human review
+
+## 2026-12-04 -- Proposed by weekly-review (operational, Perplexity outage escalation, continued)
+
+**Current state:** `scripts/perplexity.sh` returned HTTP 401 again on
+direct test during this review -- unresolved since Oct 30, now 5+ full
+calendar weeks. The error signature has been consistently 401 (not 403)
+for every check since mid-November, reinforcing that this is a
+revoked/invalid/expired key, not a transient quota issue.
+
+**Proposed change:** Unchanged from 11/13/11/20 -- rotate
+`PERPLEXITY_API_KEY` directly with Perplexity, or formally accept
+WebSearch as primary (not fallback) until it's fixed.
+
+**Evidence:** Direct `scripts/perplexity.sh` call this run returned
+HTTP 401 (curl exit 22). See also Tooling Notes throughout
+memory/RESEARCH-LOG.md, 2026-10-30 onward (in the backlogged PRs).
+
 **Status:** pending human review (operational fix, not a rule change)
