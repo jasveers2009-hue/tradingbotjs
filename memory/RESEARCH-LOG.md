@@ -4601,3 +4601,96 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-04 -- Pre-market Research (run inline from market-open; no
+prior research-log entry existed for today)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-03)
+
+### Market Context
+- **Automation gap, not a market read:** no scheduled routine committed
+  anything between the Nov 19 EOD snapshot (last commit, Nov 20 00:47
+  local) and today, 2026-12-04 -- 14 calendar days / roughly 10 trading
+  days with zero pre-market, market-open, midday, or EOD runs recorded.
+  Live Alpaca data confirms no financial impact (equity flat at
+  $100,000.00, zero positions, zero orders, balance_asof 2026-12-03) but
+  the scheduled tasks clearly did not fire for ~2 weeks. Flagged below
+  and to the human separately -- this needs a look at trigger/scheduler
+  health, not a trading decision.
+- Oil (WTI/Brent): No reading. Perplexity failed again (HTTP 401, curl
+  exit 22 -- now roughly a sixteenth consecutive degraded scheduled
+  session since the Oct 30 onset, ~35 calendar days). WebSearch fallback
+  returned no today-dated oil print. Unreliable/stale, not used.
+- S&P 500 futures / VIX: No confirmed today print. WebSearch fallback
+  surfaced only old snapshots (VIX ~14.6 from mid-August, ~15.8 from
+  July) -- both many months stale. Treated as unconfirmed, not a current
+  read.
+- Today's catalysts: WebSearch found one corroborated, dated item: the
+  **November jobs report (nonfarm payrolls) is scheduled for today,
+  2026-12-04**, with the next FOMC rate decision on Dec 9-10 (Fed
+  officials reportedly already in blackout). A same-day NFP print is a
+  major volatility catalyst -- consistent with prior sessions' pattern
+  of holding on data-print days (e.g. Nov 13 PPI).
+- Earnings before open: No reliable Dec-4-dated before-open earnings
+  list surfaced via WebSearch. Nothing actionable.
+- Economic calendar: Jobs report (NFP) today is the headline, high-impact
+  item per above. No other confirmed today releases found.
+- Sector momentum: Energy (XLE) still the top momentum sector but now
+  flagged as **extended** -- one source (through ~Nov 20) puts it at
+  +38% YTD with a reported 14-consecutive-week winning streak and
+  sitting at all-time highs. That is stretched, raising chase/reversal
+  risk for a fresh entry. Technology reads are contradictory across
+  sources (some show it leading, some lagging) and nothing reconciles to
+  a current, reliable figure. Neither sector offers a clean, non-extended
+  entry today.
+- No held positions -- no ticker-specific news check applicable.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated/dated
+  factual snippets used above, with staleness flagged throughout.
+
+### Trade Ideas
+None. No single-name catalyst in either watchlist sector (Energy,
+Technology) with confirmed before-open timing and a documented
+entry/stop/target. Today's NFP print and Energy's extended/stretched
+read both argue against forcing a new entry. Nothing actionable
+pre-market or at the open.
+
+### Risk Factors
+- **~2-week gap in scheduled automation** (no committed runs between
+  Nov 19 EOD and today) -- no financial impact confirmed via live
+  Alpaca data, but recommend urgent human review of why pre-market/
+  market-open/midday/EOD scheduled tasks stopped firing.
+- Research pipeline degraded for a **sixteenth-plus consecutive
+  scheduled trading-day run** (HTTP 401, unresolved since Oct 30, now
+  ~35 calendar days) -- recommend checking/rotating
+  `PERPLEXITY_API_KEY` as a continuing priority; this has now gone
+  unresolved for roughly five weeks.
+- Today's NFP jobs report is a major same-day volatility catalyst --
+  argues against sizing into new risk until after the print is absorbed.
+- Energy (the top-momentum sector) looks extended (14-week win streak,
+  at all-time highs) -- elevated chase/reversal risk on a fresh entry.
+- VIX / futures unconfirmed for today; last reliable read is many months
+  stale -- current vol regime unknown.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed.
+
+### Decision
+**HOLD.** No trades today. Rationale: (1) zero open positions, zero open
+orders -- nothing to manage, no urgency; (2) no single-name catalyst with
+confirmed before-open timing and a documented entry/stop/target in
+either watchlist sector; (3) today is a major NFP jobs-report day --
+argues against sizing into new same-day risk; (4) Energy, the lead
+momentum sector, looks extended/stretched -- elevated chase risk; (5)
+Perplexity primary research pipeline still down after ~35 days; (6)
+patience > activity. Trades this week: 0/3. Flagging two items for human
+review: (a) the ~2-week gap in scheduled-task runs (Nov 19 -> Dec 4,
+confirmed via git log and live Alpaca `balance_asof`, no financial
+impact) -- check trigger/scheduler configuration; (b) Perplexity API key
+still returning HTTP 401 after ~5 weeks -- recommend rotation. No urgent
+same-day ClickUp notification (ClickUp credentials not configured in
+this environment in any case); human notified directly instead given
+the automation-gap finding.
