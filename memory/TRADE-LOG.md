@@ -443,3 +443,31 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 4 -- EOD Snapshot (Day 56, Friday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-03). No trades today.
+Trades this week: 0/3. Fifty-sixth consecutive session with zero
+positions since launch (~11 weeks, since Sept 16). **Root cause found
+for the recurring EOD-gap pattern:** no EOD snapshot has actually
+reached `main` since Nov 19 (Day 46). Pre-market research, market-open,
+midday, and daily-summary have all continued firing and committing on
+schedule every trading day since -- but `gh pr merge --auto --squash`
+has failed on every PR since #108 (Nov 20) because this repo's "Allow
+auto-merge" setting is OFF (`allow_auto_merge: false` via
+`gh api repos/.../tradingbotjs`), so every PR falls through to the
+"leave PR open" fallback. 36+ PRs (#106-#131) are now backlogged,
+unmerged, spanning Nov 20-Dec 4; `main`'s memory files are stale by
+~2.5 weeks even though the underlying workflows never actually stopped
+running. Live account data confirms equity has been unchanged at
+$100,000.00 throughout, so there is no P&L impact, but the backlog
+needs human reconciliation: several branches append at the same
+anchor point (end of this file) independently and will conflict when
+merged out of order. **Recommend:** (1) enable "Allow auto-merge" in
+GitHub repo Settings > General > Pull Requests, then (2) merge PRs
+#106-#131 in date order, resolving the duplicate end-of-file append
+conflicts by keeping each day's unique entry. Energy and Technology
+remain the top-momentum watchlist sectors pending a non-extended,
+non-whipsaw, non-headline-dependent single-name catalyst.
