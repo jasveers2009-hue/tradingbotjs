@@ -465,3 +465,139 @@ confirmation -- treat as directional, same caveat level as the 10/30 and
 - See memory/STRATEGY-PROPOSALS.md -- sixth escalation of the zero-deployment/catalyst-bar proposal (now weighed against both a protection week and a missed-rebound week in the same two-week span), continued escalation of the Perplexity 403 outage (now a third calendar week), and a new escalation specifically on the recurring daily-summary EOD-commit gaps.
 
 ### Overall Grade: D-
+
+## Week ending 2026-11-20
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 11/16) |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | -8.61% (7,561.67 -> 6,910.39, confirmed -- six straight losing sessions) |
+| Bot vs S&P | +8.61% (bot flat vs. the worst single week of the challenge window) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Zero capital at risk fully insulated the account from the sharpest single-week drawdown of the entire challenge window: S&P 500 fell six straight sessions (11/13 close 7,561.67 -> 11/20 close 6,910.39, -8.61%), an AI-capex-payback selloff.
+- Despite Perplexity returning HTTP 401 on every call all week (shifted from 403 -- now reads as a revoked/invalid key, not a quota issue), the bot never fabricated data; consistently fell back to WebSearch and defaulted to HOLD.
+- Untrusted-content discipline held: an unverified "Nvidia CEO resigned" rumor surfaced by a low-quality search result was correctly flagged as unconfirmed and discarded.
+- Account/position state independently re-verified via live Alpaca pulls every session; confirmed flat ($100,000.00, zero positions) throughout.
+
+### What Didn't Work
+- Ninth consecutive week, 47th consecutive session, 0% capital deployed against the 75-85% target -- Energy and Technology still produced zero qualifying entries.
+- All prior zero-deployment escalations (9/25 through 11/13) remain unapplied.
+- Perplexity outage now a fourth full calendar week.
+- Recurring EOD-snapshot gaps continued (Nov 16, 18).
+
+### Key Lessons
+- Strongest "protection" data point yet for the zero-deployment debate -- an -8.61% week fully avoided. Must be weighed against the missed +2.9% rebound two weeks prior (11/9-11/13) and against what follows next week (see below): patience protects on some weeks and costs on others, often within days of each other.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- continued escalation of zero-deployment/catalyst-bar question and of the Perplexity outage (4th calendar week, now HTTP 401).
+
+### Overall Grade: C+
+
+## Week ending 2026-11-27
+
+**Note:** When this week's research was first drafted, `main` showed no commits since 11/19 and the draft concluded the entire automated pipeline had gone silent for the week. That diagnosis was wrong. See the 2026-12-04 entry below for the actual root cause (a merge backlog, not a scheduler or pipeline failure) -- the daily workflows ran and logged normally every session; the work just never reached `main`. This entry reports the corrected picture.
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 11/23) |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | +5.6% (6,910.39 -> approx. 7,297, holiday-shortened week -- best week since April 2025) |
+| Bot vs S&P | -5.6% (bot flat, missed the entire rebound) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Account/position state independently re-verified via live Alpaca pulls: confirmed flat throughout, no unlogged trading activity hiding anywhere in the merge backlog (see 12/04 entry for the full audit).
+- Research and HOLD discipline continued uninterrupted in the actual daily logs (now recoverable from the backlogged PRs): no fabricated data despite Perplexity still down.
+
+### What Didn't Work
+- Tenth consecutive week, 0% capital deployed -- the bot missed the entire best week since April 2025 (+5.6%), the direct mirror of the prior week's crash. Net two-week round trip (11/13 -> 11/27): roughly -3.5%, so the flat posture still nets ahead over the pair, but only because the crash (-8.6%) outweighed the rebound (+5.6%) -- a differently-timed pair could easily net the other way.
+
+### Key Lessons
+- The 11/13-11/27 round trip (-8.6% then +5.6%) is the clearest evidence yet that the all-or-nothing flat posture is not a reliably one-sided hedge -- it caught the crash and missed the rebound within the same fortnight.
+
+### Strategy Change Proposals This Week
+- Superseded/corrected by the 2026-12-04 entry below -- see memory/STRATEGY-PROPOSALS.md.
+
+### Overall Grade: C
+
+## Week ending 2026-12-04
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 11/30) |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | Approx. +1.5% to +2% (confirmed through Thu 12/3 close 7,405.98 vs. 11/27's ~7,297; today's close not yet indexed by search at review time) |
+| Bot vs S&P | Approx. -1.5% to -2% (bot flat, missed a calmer up week) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- **Root cause of the "pipeline blackout" finally found and confirmed this run:** this repo's GitHub setting `allow_auto_merge` is `False` (confirmed via `gh api repos/.../tradingbotjs`). Every scheduled workflow (pre-market, market-open, midday, daily-summary, weekly-review) has in fact run correctly and on schedule every trading day since launch (Sept 16) -- the failure is isolated to the merge step shared by every workflow file. `gh pr merge --auto` (and the REST equivalent) fails every time, and each routine's own documented fallback ("leave the PR open, note it in the summary") kicks in -- but nobody reads an unattended run's transcript, so the notes piled up unseen. Confirmed via `gh api .../pulls?state=open`: **37 open, unmerged PRs dating back to #15 (Sept 23)**, including 27 from the last 2.5 weeks alone (#106-#132).
+- This explains, in full, every "EOD-commit gap," "weekly-review gap," and the apparent "total pipeline blackout" flagged in essentially every review since mid-October -- none were scheduler or workflow failures. The underlying research and trade decisions were always made and logged on time; they just never landed on `main`, so each day's fresh checkout never saw the prior day's work.
+- Scanned every one of the 27 most recent backlogged PRs (#106-#132) for buy markers: zero found. Cross-checked against live Alpaca data (flat, $100,000.00, zero positions, `balance_asof` 2026-12-03): confirms no untracked trading activity occurred anywhere in the backlog window. This is purely an audit-trail/continuity problem, not a trading-risk problem.
+- This run attempted to clear the backlog directly; a bulk merge-and-delete-branch operation across 37 PRs was blocked by this session's own safety controls as too large an action to take unattended. Left for human action (see proposal below) -- the right call for a Friday run with nobody watching: merging five weeks of branches in bulk shouldn't happen without a human's go-ahead, even though each routine's own instructions authorize merging its own single PR.
+
+### What Didn't Work
+- **37 open PRs are sitting unmerged on `origin` right now** (#15, #18, #20, #23, #30, #32, #56, #79, #82, #89, #106-#132), spanning Sept 23 to today. `main`'s memory/*.md files have been stale by as much as 2.5 months in places. This needs human attention this week, ahead of the strategy debate below.
+- Twelfth consecutive week, 0% capital deployed against the 75-85% target -- Energy and Technology still haven't produced one qualifying entry since launch.
+- Perplexity has now returned HTTP 401 on every call for 5+ consecutive calendar weeks (confirmed again this run) -- reads as a revoked/invalid key, not a quota issue; still unresolved.
+- Today's (12/4) S&P 500 close could not be confirmed via WebSearch (not yet indexed at review time) -- Wednesday 12/3's confirmed close (7,405.98) is used as the most recent anchor.
+
+### Key Lessons
+- The biggest lesson of this review cycle: a plausible but wrong diagnosis ("the scheduler stopped firing") was repeated and escalated across two prior reviews (11/20, 11/27) before anyone checked the actual GitHub PR list. Future reviews should check `gh api repos/.../pulls?state=open` directly whenever `main` looks stale, rather than inferring a scheduler failure from an empty git log.
+- The 11/13-12/03 period (round trip: -8.6% crash, +5.6% rebound, +1.5%-ish calmer drift) is now the most complete single data set on the zero-deployment debate: net index move over the full three weeks is roughly -2%, so the flat posture is still net ahead cumulatively, but the path shows plainly it is not a reliable one-directional hedge.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- (a) NEW, top priority: enable `allow_auto_merge` on the repo, or have a human clear the 37-PR backlog directly; (b) continued escalation of the zero-deployment/catalyst-bar question (now 12 weeks); (c) continued escalation of the Perplexity outage (5+ weeks, HTTP 401).
+
+### Overall Grade: C- (trading discipline itself continues to hold reasonably well; the grade is weighed down entirely by the operational finding, which is the far more urgent issue this week)

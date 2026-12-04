@@ -382,3 +382,14 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-04 20:40 UTC (fallback -- no notification channel configured)
+Week ending Dec 04
+Portfolio: $100,000 (0.00% week, 0.00% phase)
+vs S&P 500: approx -2% to 0% (period since 11/13: -8.6% crash, +5.6% rebound, +1.5% drift)
+Trades: 0 (W:0 / L:0 / open:0)
+Best: N/A  Worst: N/A
+CRITICAL: 37 PRs unmerged since Sept 23 (allow_auto_merge=OFF) -- root cause of every past 'scheduler gap'. No trading risk (verified flat), but main is stale. Needs human: enable auto-merge + clear backlog.
+Strategy proposals this week: 3 (merge backlog fix, zero-deployment 12wk escalation, Perplexity 401 5wk escalation)
+Grade: C-
