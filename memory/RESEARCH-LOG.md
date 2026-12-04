@@ -4601,3 +4601,134 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-04 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-03)
+
+### Pipeline Gap -- CORRECTED Diagnosis, Flagged for Human Review
+- **Not a silent pipeline -- a merge backlog.** `main` has had no new
+  commits since the Nov 19 EOD snapshot (`0157089`), which looked like
+  a total automation blackout and was logged as such by this routine and
+  by weekly-review on Nov 27 (see memory/STRATEGY-PROPOSALS.md, CRITICAL
+  entry). That diagnosis was **wrong**: `gh api repos/.../pulls?state=open`
+  shows every scheduled routine (pre-market, market-open, EOD, weekly
+  review) has been running, researching, and committing/pushing a branch
+  + opening a PR every session from Nov 20 through today -- **24 open,
+  unmerged PRs** (#106-#129) sitting on `origin`, none merged into `main`.
+  The actual failure is in STEP 6's merge step: `gh pr merge --auto` (or
+  the REST equivalent) has been failing every single run since Nov 20.
+  This run's own attempt confirms it two ways: `gh api ... /ccr/auto_merge`
+  returned "Auto merge is not allowed for this repository" (branch
+  protection / repo setting, not a transient error), and a direct
+  `PUT .../merge` was blocked by this session's own permission layer
+  (treated as a destructive/unwanted action requiring human approval).
+  So every prior run's STEP 6 almost certainly hit the same wall, logged
+  "AUTO-MERGE FAILED," and moved on -- but nobody merged the PRs by hand,
+  so they kept stacking up and `main` (and this file, as read at Step 1)
+  fell 2+ weeks out of date even though the bot itself never stopped.
+  Checked all 24 backlog branches' TRADE-LOG/STRATEGY-PROPOSALS diffs
+  directly from the session: **no trade markers, no breached stops, no
+  broken theses** in any of them -- live Alpaca data and every backlog
+  entry agree the account stayed flat ($100,000, 0 positions) the whole
+  time, so there is no financial exposure. But this file's own account
+  of "~55 consecutive flat sessions" etc. in those unmerged branches is
+  provisional until a human merges #106-#129 (in order) into `main`.
+  **Action needed from a human:** merge PRs #106-129 in chronological
+  order (or squash-merge main onto the latest, e.g. #129), and either
+  enable auto-merge on the repo or grant this session's permission layer
+  an allow-rule for `gh pr merge`/`gh api .../merge` on its own routine
+  PRs so STEP 6 stops failing silently.
+- Perplexity still failing (HTTP 401, curl exit 22) on all 6 queries run
+  today -- same credential issue flagged repeatedly since Oct 30 (now
+  35 calendar days). WebSearch fallback used throughout.
+- Perplexity still failing (HTTP 401, curl exit 22) on all 6 queries run
+  today -- same credential issue flagged repeatedly since Oct 30 (now
+  35 calendar days). WebSearch fallback used throughout.
+
+### Market Context (WebSearch fallback -- Perplexity 401 on all queries)
+- WTI / Brent: No confirmed Dec-4-dated print. Most recent dated point
+  found is Dec 1: WTI settled $86.41/bbl (+4.9%) on renewed Strait of
+  Hormuz shipping attacks -- 3 days stale, not a today read.
+- S&P 500 futures: No confirmed today print surfaced; search results
+  returned no Dec-4-2026 premarket coverage.
+- VIX: No confirmed today print. Last corroborated point is a Cboe
+  weekly note (week of 11/30) saying VIX fell but options market isn't
+  buying the rebound -- no level given. An undated/unconfirmed snippet
+  referenced VIX touching 40 / closing 35.9 around Nov 20 (a spike), but
+  that is 2 weeks stale and unconfirmed as current. Vol regime unknown
+  for today -- treat as elevated-risk/unconfirmed, not calm.
+- Today's catalysts: No Dec-4-2026 dated market wrap found. Most recent
+  dated item is Dec 1: Fed in blackout period ahead of Dec 8-9 FOMC
+  meeting; Fed Vice Chair Bowman testified before a House committee
+  that day (stale, not today).
+- Earnings before open: Digrin's Dec 4, 2026 calendar lists 9 reports,
+  0 confirmed before-open, all marked "time TBD" -- nothing actionable.
+- Economic calendar: No confirmed Dec-4 CPI/PPI/jobs print; most sources
+  returned were 2025-dated or described the Dec 8-9 FOMC meeting next
+  week. Weekly jobless claims typically Thursday 8:30am ET -- yesterday,
+  not today; no confirmed today release.
+- Sector momentum: No current (Dec) reading found. Most recent dated
+  figures are through 8/4/26 (FT Portfolios) and H1 2026 (Fidelity:
+  Tech +27.3% YTD vs Energy +20.9% YTD through June 30) -- both stale
+  by 4-5 months. Energy led early 2026; Tech had caught up/passed by
+  midyear per Fidelity -- current ranking unconfirmed.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only dated/corroborated snippets used above, with
+  staleness flagged throughout.
+
+### Trade Ideas
+None. No single-name catalyst in either watchlist sector (Energy,
+Technology) surfaced with confirmed before-open timing and a documented
+entry/stop/target. Nothing actionable to size pre-market.
+
+### Risk Factors
+- **24 unmerged PRs (#106-129) sitting on `origin` since Nov 20** (see
+  above) -- the larger risk today is operational, not market: this
+  file's own recent history (sector momentum, VIX reads, prior HOLD
+  rationale) lives on unmerged branches, not on `main`, until a human
+  merges the backlog. Treat anything this routine says about "recent
+  trend" with that caveat.
+- Perplexity research pipeline down (HTTP 401, curl exit 22) across all
+  6 queries today -- now 35 calendar days unresolved since Oct 30.
+  `PERPLEXITY_API_KEY` confirmed present in environment; recommend
+  rotating/checking the key as a continuing priority.
+- VIX/vol regime unconfirmed for today; last known reference point (a
+  stale, unconfirmed ~35-40 spike reported around Nov 20) argues for
+  caution, not complacency, until a current read is confirmed.
+- Oil, futures, and sector-momentum data are all stale (3 days to 5
+  months) and partially conflicting across sources -- none reliable for
+  sizing a trade today.
+- FOMC meeting (not just minutes) is Dec 8-9, inside the next 4 trading
+  days -- argues against initiating new risk this week pending more
+  clarity.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted above.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders -- nothing to manage, no urgency; (2) primary research
+(Perplexity, HTTP 401) still down across all queries; WebSearch fallback
+found no single-name catalyst with confirmed before-open timing and a
+documented entry/stop/target in either watchlist sector; (3) today's
+market/VIX/economic data is stale or unconfirmed, with FOMC only 4
+trading days out; (4) 24 PRs of recent history (Nov 20 - Dec 3) are unmerged and this
+file's "recent trend" context is stale pending human merge of that
+backlog -- a reason for extra caution, not for rushing a trade to "catch
+up"; (5) patience > activity. Trades this week: 0/3 (no trade markers
+exist anywhere in memory/TRADE-LOG.md, including across all 24 unmerged
+backlog branches checked this run -- zero trades placed in ~11 weeks).
+Flagging two issues for human review: (a) STEP 6's merge has been
+failing every run since Nov 20 (auto-merge disabled on repo + this
+session's own merge attempt blocked as a destructive action) -- 24 PRs
+(#106-129) need human merge, and the merge permission/repo setting needs
+fixing so this stops recurring; (b) Perplexity API still failing with
+HTTP 401, now 35 calendar days -- please rotate/check the key. Sending a
+notification this run given the size of the merge backlog, despite no
+held positions, no breached stops, and no broken thesis anywhere in it.
