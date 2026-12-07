@@ -443,3 +443,36 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 7 -- EOD Snapshot (Day 57, Monday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account`
+/ `positions` / `orders` pull, balance_asof 2026-12-04). No trades today
+-- pre-market research + market-open reassessment held, HOLD (PR #134).
+Trades this week: 0/3 (new week). Fifty-seventh consecutive session
+with zero positions since launch (~12 weeks, since Sept 16).
+**Root cause of the recurring EOD-gap notes (confirmed, still unfixed):**
+`main` has not received an EOD commit since Nov 19 (Day 46) because
+`gh pr merge --auto --squash` fails on every PR -- this repo's "Allow
+auto-merge" setting is OFF (`allow_auto_merge: false` per
+`gh api repos/.../tradingbotjs`). This was already diagnosed in the
+Dec 4 EOD run (PR #132, still unmerged) but nobody has actioned it.
+Pre-market, market-open, midday, and daily-summary have kept running
+and committing every trading day without interruption -- only the
+final merge step fails, so `main`'s memory files look stale even
+though nothing was actually skipped. The backlog has grown from 36+
+PRs (#106-#131) on Dec 4 to 42 open PRs (#106-#134) today, spanning
+Sept 23-Dec 7; several branches independently append at the same
+end-of-file anchor and will conflict when merged out of order. Live
+account data independently confirms equity unchanged at $100,000.00
+throughout, so there is no P&L impact from the gap. **Recommend
+(unchanged from Dec 4, now more urgent):** (1) a human enables "Allow
+auto-merge" in GitHub repo Settings > General > Pull Requests, or the
+routine's merge step is changed to a direct `gh api -X PUT .../merge`
+call instead of `--auto`; (2) backlog PRs #106-#134 get merged in date
+order with duplicate end-of-file conflicts resolved by hand. This
+session will attempt a direct (non-auto) merge of its own PR as a
+workaround -- see commit history for whether it succeeded. Energy and
+Technology remain the top-momentum watchlist sectors pending a
+non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
