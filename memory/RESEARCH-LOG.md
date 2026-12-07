@@ -4601,3 +4601,113 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-07 -- Pre-market Research (run inline during market-open; no
+automated run found between Nov 19 and today -- see Risk Factors)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-04)
+
+### Market Context
+- WTI / Brent: Unconfirmed for today. Perplexity failed again (HTTP 401,
+  curl exit 22 -- still unresolved, now roughly 5+ weeks since Oct 30).
+  WebSearch fallback found no Dec-7-dated print; most recent confirmed
+  point is a Fortune Oct 27 snapshot (~$115.13 Brent), over 5 weeks
+  stale. Oil unreliable for today, not acted on.
+- S&P 500 futures: No confirmed today-dated print via WebSearch. Latest
+  usable reference points are from late Nov/early Dec recaps, not a
+  live premarket read. Unconfirmed -- not acted on.
+- VIX: No confirmed today print. Latest corroborated figures: ~18.46 on
+  Dec 4, ~18 on Dec 3, Cboe Dec-contract VIX futures settled 18.97 on
+  Dec 2. Multiple outlets describe fear "draining out of the market" at
+  an unusually fast pace -- vol regime reads calm/low, but 3 trading
+  days stale.
+- Today's catalysts: No single confirmed Dec-7-dated catalyst list.
+  Week-ahead previews agree FOMC meeting begins today (2-day meeting),
+  decision Wed Dec 9, with CPI due Thu Dec 10. Today's own data is
+  thin/mostly non-US (EZ GDP, Japan GDP, BoE speakers per one preview).
+  Productivity & unit labor costs revision (8:30am ET) flagged as the
+  one US print today by one source, unconfirmed independently.
+- Earnings before open: No usable Dec-7 earnings list surfaced via
+  WebSearch -- results returned stale/mismatched-year calendars only.
+  Nothing actionable.
+- Economic calendar: FOMC meeting begins today, decision Dec 9 (2
+  trading days out) -- meaningful headline risk window this week, same
+  logic as past sessions that held into FOMC. CPI Dec 10.
+- Sector momentum: Conflicting across time windows -- flagging explicitly
+  since it changes the prior watchlist read. Energy (XLE) still the
+  consistent YTD leader across every source checked (~+38-39% YTD).
+  Technology (XLK), previously logged as the #2 momentum sector
+  (+32.1% YTD as of mid-Aug), is now reported at only +3.9% YTD as of
+  Nov 20 by one source, and a separate 50-day-MA reading puts XLK at
+  -12.2%, calling it the *weakest* sector on that shorter-term measure.
+  Read: tech momentum has reversed hard since the summer; Energy remains
+  the only sector with a clean, corroborated momentum case right now.
+  Treat Technology as off the active momentum watchlist until a fresh
+  read confirms otherwise.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only corroborated/dated factual snippets used
+  above, with staleness and conflicts flagged throughout.
+
+### Trade Ideas
+No new entries. No single-name catalyst in the one sector still showing
+a clean momentum case (Energy) surfaced with confirmed before-open
+timing and documented entry/stop/target. Nothing actionable to size.
+
+### Risk Factors
+- **Automation gap: no pre-market/market-open/EOD run found in git
+  history between the Nov 19 EOD snapshot and today (2026-12-07) --
+  roughly 2.5 weeks / ~12 trading days with no logged activity.** Live
+  Alpaca data confirms equity unchanged at $100,000.00 (balance_asof
+  2026-12-04, no positions, no orders), so there is no P&L or position
+  impact, but the scheduled-run pipeline itself appears to have stopped
+  firing or failed silently for an extended stretch. Flagging for human
+  review -- this is a bigger operational gap than the single-day EOD
+  misses logged previously (Oct 21, Nov 2-3, Nov 6, Nov 10, Nov 16, Nov
+  18) and warrants checking the cloud schedule/trigger configuration,
+  not just the Perplexity key.
+- Perplexity research pipeline still down (HTTP 401, curl exit 22),
+  unresolved since Oct 30 -- now well over 5 weeks. Recommend
+  checking/rotating `PERPLEXITY_API_KEY` as a continuing priority.
+- FOMC decision Wed Dec 9 (2 trading days out) -- material headline-risk
+  window; opening new risk today ahead of it is lower-quality than
+  waiting for the decision to clear.
+- Sector-momentum picture has shifted since the last confirmed read:
+  Technology's reversal (see Market Context) means the prior two-sector
+  watchlist (Energy + Technology) should be treated as Energy-only until
+  a fresh, corroborated Technology read says otherwise.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted (flagged above where stale/unconfirmed).
+
+### Decision
+**HOLD.** No trades. Rationale: (1) zero open positions, zero open
+orders -- nothing to manage, no urgency; (2) Perplexity still down
+(HTTP 401, 5+ weeks unresolved); WebSearch fallback found no
+single-name catalyst with confirmed before-open timing and a documented
+entry/stop/target in the one sector (Energy) still showing a clean
+momentum case; (3) FOMC decision lands Wed Dec 9 -- real headline risk
+2 days out, arguing against opening fresh risk today; (4) patience >
+activity, especially resuming after an unexplained ~2.5-week automation
+gap -- better to confirm the pipeline and account state are both sound
+before sizing anything. Trades this week: 0/3.
+
+### Market-Open Reassessment (~live data re-pull)
+- Live account re-pull: equity $100,000.00, cash $100,000.00, buying
+  power $400,000, 0 positions, 0 open orders (balance_asof
+  2026-12-04) -- unchanged from pre-market re-pull above, consistent
+  with no P&L impact from the automation gap.
+- No planned tickers from the pre-market research above (no trade ideas
+  identified), so no live quotes to re-check and no
+  `validate_trade.sh` calls to make -- there is no trade to gate.
+- **Decision: HOLD.** No trades placed. Trades this week: 0/3.
+  ClickUp notification sent to flag the ~2.5-week automation gap and
+  the continuing Perplexity outage for human review (not a trade
+  notification). Per Step 7 of the market-open workflow, trade-log
+  commit is skipped since no trades executed this run; this
+  research-log entry is committed per the pre-market workflow's own
+  Step 6 (research entries are always committed, trade or no trade).
