@@ -382,3 +382,14 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-07 20:18 UTC (fallback -- no notification channel configured)
+EOD Dec 07
+Portfolio: $100,000.00 (0.0% day, 0.0% phase)
+Cash: $100,000.00
+Trades today: none
+Open positions: none
+ALERT: main stale since Nov 19 -- auto-merge broken (repo setting OFF),
+42 PRs backlogged #106-134. No P&L impact, needs human fix.
+Tomorrow: hold, no catalyst; watching Energy/Tech sectors
