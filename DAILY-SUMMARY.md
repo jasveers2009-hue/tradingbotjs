@@ -382,3 +382,7 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-07 13:38 UTC (fallback -- no notification channel configured)
+No trade 2026-12-07 (HOLD, no catalyst, FOMC decision Wed; Energy only momentum sector now, Tech reversed). FLAG: no automated run found Nov 19 -> Dec 7 (~12 trading days gap) -- check cloud schedule/triggers. Perplexity still 401, 5+ weeks unresolved -- rotate key. Account unchanged 00k, flat.
