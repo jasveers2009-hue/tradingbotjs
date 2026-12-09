@@ -443,3 +443,25 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 9 -- EOD Snapshot (Day 59, Wednesday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-08). No trades today or
+this week: 0/3. **Major gap:** the daily-summary routine did not commit
+any EOD snapshot or run any other scheduled workflow between Nov 19 (Day
+46) and today (Dec 9) -- a 13-trading-day gap (~3 calendar weeks), far
+beyond the recurring 1-2-day skip pattern flagged in prior entries. Git
+history and remote `origin/main` both confirm no commits landed in that
+window; this session also found the local checkout in a detached-HEAD
+state at the start of this run. Live Alpaca data confirms equity has been
+flat at $100,000.00 throughout (no untracked trading activity), so there
+is no P&L impact, but the scheduling/persistence failure itself is
+significant and needs human investigation -- check the cron/trigger
+config for the daily-summary (and other) routines, and confirm future
+runs actually fire and commit. Recommend also re-checking the
+`PERPLEXITY_API_KEY` status (last known bad as of Nov 19) now that
+research workflows will presumably resume. Energy and Technology remain
+the top-momentum watchlist sectors pending a non-extended, non-whipsaw,
+non-headline-dependent single-name catalyst.
