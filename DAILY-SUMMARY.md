@@ -382,3 +382,7 @@ Open positions: none
 Trades this week: 0/3
 Perplexity still down (HTTP 401, 20 days)
 Tomorrow: hold, awaiting single-name catalyst
+
+---
+## 2026-12-10 12:15 UTC (fallback -- no notification channel configured)
+Pre-market 12/10: HOLD (CPI today + unconfirmed FOMC digestion, no catalyst). Flagging: Perplexity dead 41d (401), AND 43 open PRs unmerged since Sep23/Nov20 -- main is 3wk stale, gh GraphQL refused breaks auto-merge. Account confirmed flat 00k live, no risk-rule issue, but needs human review.
