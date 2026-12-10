@@ -386,3 +386,14 @@ Tomorrow: hold, awaiting single-name catalyst
 ---
 ## 2026-12-10 12:15 UTC (fallback -- no notification channel configured)
 Pre-market 12/10: HOLD (CPI today + unconfirmed FOMC digestion, no catalyst). Flagging: Perplexity dead 41d (401), AND 43 open PRs unmerged since Sep23/Nov20 -- main is 3wk stale, gh GraphQL refused breaks auto-merge. Account confirmed flat 00k live, no risk-rule issue, but needs human review.
+
+---
+## 2026-12-10 20:16 UTC (fallback -- no notification channel configured)
+EOD Dec 10
+Portfolio: $100,000.00 (0.00% day, 0.00% phase)
+Cash: $100,000.00
+Trades today: none
+Open positions: none
+ALERT: no EOD snapshot logged Nov 20-Dec 9 (13 trading days) -- routine gap, needs review
+Trades this week: 0/3
+Tomorrow: await documented catalyst; research pipeline still flagged degraded
