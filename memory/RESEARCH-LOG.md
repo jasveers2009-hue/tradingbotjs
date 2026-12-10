@@ -4694,3 +4694,119 @@ the Perplexity API key as a priority. No urgent ClickUp notification --
 no held positions, no broken thesis, no confirmed major geopolitical
 event; sending a routine status note only per the continuing Perplexity
 failure streak.
+
+## 2026-12-10 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-09)
+
+### Operational note -- merge backlog (read before trusting other memory files)
+`main` has not advanced since the Nov 19 EOD snapshot commit (#105). git log
+and `gh api .../pulls?state=open` show **43 open, unmerged PRs** dating back
+to Sep 23, including ~22 routine runs since Nov 20 (pre-market, market-open,
+EOD, two weekly reviews) that never landed on main. Root cause: this
+session's `gh` CLI only has REST access -- GraphQL is refused for this org,
+so the routine's `gh pr merge --auto --squash` (and likely `gh pr create
+--fill`) calls fail silently every run, and each `|| echo AUTO-MERGE FAILED`
+swallowed the error without escalating. **memory/*.md on main is therefore
+~3 weeks stale** -- do not trust TRADE-LOG.md/RESEARCH-LOG.md tails on main
+alone for "most recent" context until the backlog is reconciled; cross-check
+live Alpaca state instead (done below). Live account pull confirms equity
+still flat at $100,000.00 / 0 positions / 0 orders, so no trade was placed
+in the unmerged gap -- the backlog is a logging/visibility problem, not a
+risk-rule violation. For today's PR I will merge via `gh api -X PUT
+.../pulls/{n}/merge` (REST) instead of `gh pr merge --auto`, which should
+actually land since `mergeable_state` reads "clean". **Recommend human
+review/cleanup of the 43-PR backlog** -- merging ~22 same-file markdown
+branches in order will need manual conflict resolution; left untouched here
+as out of scope for a single pre-market run.
+
+### Market Context
+- Research pipeline note: Perplexity failed again (HTTP 401, curl exit 22)
+  on every query attempted -- now a 16th+ consecutive degraded session,
+  unresolved since Oct 30 (41 calendar days). Confirmed `PERPLEXITY_API_KEY`
+  present in environment; this is a dead/revoked credential, not a
+  transient outage. Fell back to WebSearch per CLAUDE.md fallback rule.
+- WTI/Brent: No reliable today-dated print surfaced. Stalest corroborated
+  point found was Brent ~$110.74 (Oct 21), over 7 weeks stale -- unusable.
+- S&P 500 futures: No today-dated premarket read surfaced. Treat as
+  unconfirmed.
+- VIX: No confirmed today print. One Dec 3 headline ("Fear Gauge... After
+  the Opening Bell") implies VIX has been elevated/newsworthy recently, but
+  no level was extracted. Treat current vol regime as unconfirmed, possibly
+  elevated.
+- Today's catalysts / economic calendar: Best-evidence (unconfirmed,
+  conflicting sources) reconstruction: **FOMC delivered a rate decision
+  Wed Dec 9** (one source described a hike scenario with ~94.6% priced
+  probability -- direction not independently confirmed), and **November
+  CPI is scheduled today, Thu Dec 10**. A broader item also noted the S&P
+  500 "remains substantially below its October record" and the Nasdaq is
+  "struggling with a deeper technology-sector correction" -- if accurate,
+  this signals a real pullback from the October highs, not just chop.
+  None of this is corroborated by a primary source (Fed, BLS) -- flagged as
+  directional color only, not actionable fact.
+- Sector momentum: Conflicts with the long-standing watchlist thesis --
+  an S&P Dow Jones Indices note (as of Nov 30) says **Information
+  Technology and Energy faced the steepest declines** across the market-cap
+  spectrum in November. That's the opposite of the "Energy/Tech
+  top-momentum" framing carried in this log since September. Needs
+  confirmation before continuing to treat Energy/Tech as the default
+  watchlist -- flagging for next session's attention regardless of today's
+  decision.
+- Earnings before open: No usable December-10-dated before-open list
+  surfaced (search returned stale 2023 roundups and mis-dated calendar
+  pages). Nothing actionable pre-market from this.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open timing
+and a documented entry/stop/target surfaced in any sector. The only
+semi-confirmed macro facts (FOMC decision one day old, CPI print today) are
+both reasons to stay out, not reasons to size in -- entering ahead of/into
+a CPI print on the heels of an unconfirmed Fed decision is pure event risk.
+
+### Risk Factors
+- Perplexity research pipeline dead for a 16th+ consecutive session (HTTP
+  401, unresolved 41 calendar days) -- recommend rotating
+  `PERPLEXITY_API_KEY` as a continuing priority.
+- **43-PR merge backlog on GitHub (see Operational note above)** -- main
+  branch memory files are ~3 weeks stale; root cause is GraphQL being
+  refused for `gh pr merge --auto`/`gh pr create --fill`. Needs a human
+  decision on backlog cleanup and/or a routine fix to use `gh api` REST
+  merge/create instead of GraphQL-backed porcelain.
+- CPI print today (November inflation) is a known binary macro risk --
+  no reason to trade into it.
+- FOMC decision from yesterday still digesting; direction/market reaction
+  not independently confirmed from a primary source.
+- Possible real pullback from October S&P 500 highs + Nasdaq tech
+  correction (unconfirmed, single secondary source) -- if true, this
+  changes the risk backdrop materially from the steady-grind regime
+  assumed in recent HOLD entries; needs confirmation next session.
+- Sector-momentum thesis (Energy/Tech as leaders) may have flipped per one
+  November dashboard -- do not keep defaulting to that watchlist without
+  re-verifying.
+- All oil/futures/VIX levels used above are unconfirmed or stale -- no
+  live read obtained today.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2) Perplexity
+still down, WebSearch fallback found no single-name catalyst with confirmed
+before-open timing and documented entry/stop/target; (3) CPI print today
+layered on an unconfirmed FOMC decision from yesterday is pure event risk,
+not a setup to trade into; (4) possible regime change (October-high
+pullback, tech correction, reversed sector-momentum signal) is unconfirmed
+and argues for extra caution, not less; (5) patience > activity. Trades
+this week: 0/3 (new week). Continuing the consecutive-HOLD streak from
+main's last confirmed entry (46, Nov 19) -- actual count is higher given
+the unmerged backlog, but unconfirmable until that's reconciled. Sending a
+ClickUp notification: (a) continuing Perplexity failure (now 41 days), and
+(b) the 43-PR merge backlog / 3-week-stale main, both of which need human
+attention -- no held positions or broken thesis, so not "urgent" in the
+market-risk sense, but operationally overdue.
