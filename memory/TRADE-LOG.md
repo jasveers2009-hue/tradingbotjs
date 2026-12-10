@@ -443,3 +443,24 @@ checking/rotating `PERPLEXITY_API_KEY` -- 401 unresolved for 20
 calendar days across fifteen consecutive trading sessions. Energy and
 Technology remain the top-momentum watchlist sectors pending a
 non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
+
+### Dec 10 -- EOD Snapshot (Day 60, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-09). No trades today.
+Trades this week: 0/3. Sixtieth consecutive session with zero positions
+since launch (~12 weeks, since Sept 16). **Note:** no EOD snapshot was
+logged for 13 trading days between Nov 20 and Dec 9 (Day 47 through Day
+59) -- same recurring daily-summary gap pattern previously flagged for
+Oct 21, Nov 2-3, Nov 6, Nov 10, Nov 16, and Nov 18, now far larger in
+scope than any prior gap. Live account data (`balance_asof` 2026-12-09)
+confirms equity was unchanged at $100,000.00 across the entire gap, and
+the orders/positions pulls today show zero activity, so Day P&L above is
+computed against the last confirmed snapshot (Nov 19) with no P&L
+impact. Strongly recommend human review of why the daily-summary routine
+has stopped running or committing for roughly three weeks -- this is no
+longer an isolated skip. Trade log shows zero real trades placed since
+account launch on Sept 16 (only the template placeholder marker line
+exists). Recommend checking/rotating `PERPLEXITY_API_KEY` and confirming
+the pre-market/market-open routines are still firing on schedule.
