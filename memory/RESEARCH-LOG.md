@@ -4810,3 +4810,90 @@ ClickUp notification: (a) continuing Perplexity failure (now 41 days), and
 (b) the 43-PR merge backlog / 3-week-stale main, both of which need human
 attention -- no held positions or broken thesis, so not "urgent" in the
 market-risk sense, but operationally overdue.
+
+## 2026-12-11 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-10)
+
+### Market Context
+- Research pipeline: Perplexity failed again on every query (HTTP 401,
+  curl exit 22) -- still the same dead/revoked `PERPLEXITY_API_KEY`
+  flagged since Oct 30, unresolved for ~42 calendar days running. Fell
+  back to WebSearch per CLAUDE.md fallback rule.
+- WTI/Brent: No today-dated print surfaced; most recent corroborated point
+  is still Brent $110.74 (Oct 21) -- stale, unusable.
+- S&P 500 futures: No today-dated premarket read surfaced. Unconfirmed.
+- VIX: No confirmed today print. Closest data point ~21.5 as of Dec 8,
+  described as above the 2026 average (~18) but well below November's
+  peak near 36 -- directionally "somewhat elevated, off the highs," not
+  confirmed for today.
+- Economic calendar: No FOMC, CPI, PPI, or jobs release found for today
+  (FOMC decision landed yesterday, Dec 10, per prior entry). One source
+  flags a **US federal government funding deadline today, Fri Dec 11** --
+  real headline/event risk if accurate; EIA natural gas inventories at
+  10:30am ET is the only other scheduled item found. Not independently
+  confirmed from a primary source (Treasury/congressional calendar).
+- Earnings before open: No confirmed pre-market reporters for today across
+  multiple calendar sources (several show "time TBD" or blank for 12/11).
+  Nothing actionable.
+- Sector momentum: Energy still leads S&P 500 sectors YTD (+39.75% per one
+  tracker, through Dec 9) with Communication Services lagging, but this
+  conflicts with the Nov dashboard flagged yesterday showing Energy and
+  Tech posting the steepest declines in November specifically -- i.e. YTD
+  leadership is intact but recent (Nov) momentum in both watchlist sectors
+  has reportedly reversed. Still unresolved; continuing to flag rather
+  than default to the Energy/Tech watchlist without re-verifying trend.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open
+timing and a documented entry/stop/target surfaced in any sector. A
+possible government-funding-deadline headline risk today is a reason to
+stay flat, not a setup.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~42 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`;
+  this is now a long-running operational gap, not a transient outage.
+- Unconfirmed federal government funding deadline today -- binary
+  headline risk if real; no verified before-open details.
+- Sector-momentum thesis for Energy/Tech is mixed: YTD leaders but
+  reportedly the two worst-performing sectors in November -- needs
+  resolution before either is traded as a "momentum" entry.
+- All oil/futures/VIX levels used above are unconfirmed or stale for
+  today's date.
+- 43-PR GitHub merge backlog flagged in yesterday's entry is unchanged as
+  of this run (see Operational note below) -- still needs human cleanup.
+
+### Operational note -- PR merge backlog (carried from Dec 10 entry)
+`gh api .../pulls?state=open` still shows **43 open, unmerged PRs**
+dating back to Sep 23 -- unchanged from yesterday's count despite two
+routine runs (#139, #140) landing on main via direct `gh api PUT .../merge`
+REST calls instead of `gh pr merge --auto`. Root cause unchanged: GraphQL
+is refused for this org, so porcelain merge/create calls fail silently.
+Today's commit will use the same REST workaround. Backlog cleanup itself
+remains out of scope for a single routine run -- recommend human review.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed before-open timing and documented entry/stop/target in
+either watchlist sector; (3) an unconfirmed government-funding-deadline
+headline today is event risk, not a reason to size in; (4) Energy/Tech
+momentum signal is internally conflicting (YTD leaders, Nov laggards) and
+needs resolution before being treated as a trade thesis; (5) patience >
+activity. Trades this week: 0/3. Sixty-first consecutive session with
+zero positions since launch (~12 weeks, since Sept 16). Notification: not
+sending a ClickUp ping today -- no held positions, no broken thesis, no
+major geopolitical event, and the two standing operational issues
+(Perplexity outage, PR backlog) were already flagged yesterday with no
+new development to report; will re-flag if either changes materially or
+grows further.
