@@ -397,3 +397,15 @@ Open positions: none
 ALERT: no EOD snapshot logged Nov 20-Dec 9 (13 trading days) -- routine gap, needs review
 Trades this week: 0/3
 Tomorrow: await documented catalyst; research pipeline still flagged degraded
+
+---
+## 2026-12-11 20:38 UTC (fallback -- no notification channel configured)
+Week ending Dec 11
+Portfolio: $100,000.00 (0.00% week, 0.00% phase)
+vs S&P 500: approx +0.5% to +1%
+Trades: 0 (W:0 / L:0 / open:0)
+Best: N/A  Worst: N/A
+CRITICAL: 44 PRs unmerged (up from 37), incl. 3 stuck weekly reviews (#108,#120,#133). Root cause (allow_auto_merge=false) found 12/04, still not fixed. My merge attempt on #133 was blocked by safety controls -- needs human.
+Perplexity: still 401, ~42 days unresolved
+Strategy proposals this week: 3 (merge-backlog re-escalation, zero-deploy 13wk, Perplexity 6wk)
+Grade: C-
