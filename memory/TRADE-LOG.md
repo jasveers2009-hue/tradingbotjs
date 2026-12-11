@@ -464,3 +464,20 @@ longer an isolated skip. Trade log shows zero real trades placed since
 account launch on Sept 16 (only the template placeholder marker line
 exists). Recommend checking/rotating `PERPLEXITY_API_KEY` and confirming
 the pre-market/market-open routines are still firing on schedule.
+
+### Dec 11 -- EOD Snapshot (Day 61, Friday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-10). No trades today.
+Trades this week: 0/3. Sixty-first consecutive session with zero
+positions since launch (~12 weeks, since Sept 16), and the daily-summary
+routine has now actually run and committed again after the roughly
+three-week gap flagged in the Dec 10 entry (Nov 20 - Dec 9, Days 47-59
+missing). Equity remains unchanged at $100,000.00 since launch. Still
+strongly recommend human review of why daily-summary skipped for three
+weeks, and recommend checking/rotating `PERPLEXITY_API_KEY` (401 errors
+unresolved since Oct 30) and confirming pre-market/market-open routines
+are firing on schedule. Energy and Technology remain the top-momentum
+watchlist sectors pending a non-extended, non-whipsaw,
+non-headline-dependent single-name catalyst.

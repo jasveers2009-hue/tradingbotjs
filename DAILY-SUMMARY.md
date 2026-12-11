@@ -397,3 +397,15 @@ Open positions: none
 ALERT: no EOD snapshot logged Nov 20-Dec 9 (13 trading days) -- routine gap, needs review
 Trades this week: 0/3
 Tomorrow: await documented catalyst; research pipeline still flagged degraded
+
+---
+## 2026-12-11 20:16 UTC (fallback -- no notification channel configured)
+EOD Dec 11
+Portfolio: $100,000.00 (0.00% day, 0.00% phase)
+Cash: $100,000.00 (100%)
+Trades today: none
+Open positions: none
+Trades this week: 0/3
+Note: daily-summary routine resumed today after ~3wk gap (Nov 20-Dec 9 missing, flagged Dec 10)
+Perplexity API still 401 since Oct 30 -- needs key rotation
+Tomorrow: continue monitoring Energy/Tech for single-name catalyst
