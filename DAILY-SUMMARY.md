@@ -397,3 +397,7 @@ Open positions: none
 ALERT: no EOD snapshot logged Nov 20-Dec 9 (13 trading days) -- routine gap, needs review
 Trades this week: 0/3
 Tomorrow: await documented catalyst; research pipeline still flagged degraded
+
+---
+## 2026-12-14 12:14 UTC (fallback -- no notification channel configured)
+Pre-market HOLD, $0 positions. PR backlog growing: 46 open (up from 43) -- needs human cleanup. Perplexity still 401, ~45 days down.
