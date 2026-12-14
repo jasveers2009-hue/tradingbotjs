@@ -465,3 +465,130 @@ confirmation -- treat as directional, same caveat level as the 10/30 and
 - See memory/STRATEGY-PROPOSALS.md -- sixth escalation of the zero-deployment/catalyst-bar proposal (now weighed against both a protection week and a missed-rebound week in the same two-week span), continued escalation of the Perplexity 403 outage (now a third calendar week), and a new escalation specifically on the recurring daily-summary EOD-commit gaps.
 
 ### Overall Grade: D-
+
+## Week ending 2026-12-11
+
+**Note on a 3-week gap in this file -- read before trusting the sequence
+below:** The weeks ending 2026-11-20, 2026-11-27, and 2026-12-04 do not
+appear above, but they were NOT missed -- all three weekly-review
+workflows ran correctly and wrote complete reviews. Those reviews are
+sitting unmerged in PRs #108, #120, and #133 respectively, because this
+repo's `allow_auto_merge` setting is `false` (root cause first found and
+documented inside PR #133 itself, dated 2026-12-04), so every workflow's
+`gh pr merge --auto` step has been failing silently since launch. PR #133
+already contains corrected, self-consistent figures for all three missing
+weeks (it supersedes #108/#120's draft numbers for 11/20 and 11/27) plus
+the root-cause writeup. This review attempted to merge #133 directly via
+the REST workaround that successfully landed the 2026-12-10/12-11 daily
+routines, and the call was refused by this session's own auto-mode safety
+controls as too consequential a backlog action to take unattended -- see
+memory/STRATEGY-PROPOSALS.md's 2026-12-11 entry for the full account. The
+three missing weeks are not reconstructed here; a human should merge
+#133 (and close #108/#120 as superseded by it) to restore them in place.
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (confirmed flat since launch) |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | Approx. -0.5% to -1% (7,297.07 close Fri 12/4 -> ~7,257 Tue 12/8 -> "virtually unchanged" through the Wed 12/9 Fed decision per WebSearch; Thu 12/10 CPI and Fri 12/11 (today) closes not independently confirmed -- see note) |
+| Bot vs S&P | Approx. +0.5% to +1% in the bot's favor (not independently confirmed to the decimal) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+**Note on S&P figure:** Perplexity returned HTTP 401 again on direct test
+this run -- unresolved since Oct 30, ~42 calendar days. WebSearch fallback
+confirmed the Dec 4 close (7,297.07, -1.47% that day on an AI/semis
+selloff) and the Dec 8 close (7,257.08, +0.5% that day, tech rebound).
+The Fed raised rates Wed 12/9 (hawkish projections); the index swung as
+low as ~7,157 intraday before closing "virtually unchanged" from Dec 8
+per one source -- not a precise close figure. November CPI printed Thu
+12/10; no close was found for that day or for today (12/11), most likely
+because this search index hasn't caught up yet rather than the market
+being closed. Treat the range above as directional, same caveat level as
+the 10/30, 11/06, 11/13, 11/20, and 11/27 entries.
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Discipline held through a genuinely event-heavy week: an FOMC rate
+  decision (Wed 12/9, hawkish hike) and November CPI (Thu 12/10) both
+  landed inside the week, plus an unconfirmed federal funding deadline
+  flagged for today (12/11) -- pre-market research correctly treated
+  each as a reason to stay flat rather than size into binary macro risk.
+- Account/position state independently re-verified via live Alpaca pulls
+  every session; confirmed flat ($100,000.00, zero positions, zero open
+  orders) at week end.
+- The bot never fabricated data to paper over Perplexity's continuing
+  401 outage (now ~42 days) -- every session fell back to WebSearch per
+  CLAUDE.md and flagged staleness/conflicts explicitly, including the
+  internally conflicting Energy/Tech momentum signal (YTD leader vs.
+  reported November laggard) carried over from the 12/10 entry.
+- This review re-confirmed (rather than re-diagnosed from scratch) the
+  12/04 merge-backlog root-cause finding, and escalated it a second time
+  with concrete evidence (44 open PRs, up from 37) instead of letting it
+  go stale after one mention.
+
+### What Didn't Work
+- Thirteenth consecutive week, 61st consecutive trading session, 0%
+  capital deployed against the 75-85% target -- unchanged since launch
+  (9/16).
+- The 44-PR merge backlog did not shrink this week -- it grew by one
+  (37 -> 44). Three completed weekly reviews (11/20, 11/27, 12/04) are
+  sitting fully written but unmerged in PRs #108/#120/#133; this file is
+  visibly missing three weeks of real content as a direct result, a full
+  month after the first "gap" was misdiagnosed (11/20) and a week after
+  the actual root cause was correctly identified (12/04).
+- This session's own attempt to merge PR #133 (the review that contains
+  the fix write-up) was blocked by its own safety controls -- the right
+  call for an unattended run moving a week-old, multi-week backlog PR,
+  but it means the fix still requires a human in the loop; it hasn't
+  happened on its own in the week since 12/04.
+- Perplexity remains down (HTTP 401) for a sixth consecutive calendar
+  week, ~42 days, with no human action taken yet.
+- S&P 500 data for the back half of this week (Dec 10-11) could not be
+  independently confirmed via WebSearch -- same recurring same-day/
+  next-day data-quality gap noted in every prior thin-data entry.
+
+### Key Lessons
+- A correctly-diagnosed, correctly-documented fix (PR #133, 12/04) is not
+  the same as a fix that's actually landed. Escalating the same finding
+  a second time with fresh evidence (PR count growing, not shrinking) is
+  more useful than re-deriving it, and more useful than attempting to
+  route around the safety control that's correctly keeping an unattended
+  session from bulk-merging a multi-week backlog on its own.
+- Trading discipline itself continues to look sound session over session
+  (correctly sitting out an FOMC/CPI week), but it is now impossible to
+  fully evaluate strategy performance from `main` alone, since three of
+  the last four weekly reviews' real numbers aren't there yet. The human
+  reviewer should look at #133 directly for the 11/20-12/04 picture
+  rather than waiting for a future merge to surface it.
+- The "treat PERPLEXITY_API_KEY failure as a rotation candidate" guidance
+  has now been repeated in six consecutive weekly reviews (11/06 through
+  this one) without action; at some point repeating it with no new
+  information stops adding value -- noted here once, not re-argued.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- second escalation of the merge-
+  backlog critical finding (44 PRs now, including the three unmerged
+  weekly reviews #108/#120/#133, with this run's own merge attempt on
+  #133 refused by safety controls); continued escalation of the
+  zero-deployment/catalyst-bar proposal (13 weeks); continued escalation
+  of the Perplexity outage (~42 days / sixth calendar week).
+
+### Overall Grade: C- (trading discipline held cleanly through a genuine
+FOMC/CPI event week; the grade is capped by the unresolved operational
+backlog, which is now the far more urgent and visible problem than
+anything about strategy performance itself)
