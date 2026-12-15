@@ -4889,3 +4889,79 @@ to 46 open PRs across three consecutive sessions, which is a worsening
 operational issue worth a human look, alongside the now ~45-day
 Perplexity outage. No market-urgent event (no held positions, no broken
 thesis, no major geopolitical event).
+
+## 2026-12-15 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-14)
+
+### Market Context
+- Research pipeline: Perplexity failed on every query again (HTTP 401 via
+  curl -fsS, exit 22) -- same dead/revoked `PERPLEXITY_API_KEY` flagged
+  since Oct 30, now ~46 calendar days unresolved. Fell back to WebSearch
+  per CLAUDE.md fallback rule (note: script exits 22 on auth failure, not
+  the documented exit 3 for unset-key; treated as the same fallback
+  trigger in practice, consistent with every prior entry since Oct 30).
+- WTI/Brent: No today-dated print surfaced. Stale points only -- Brent
+  ~$87.25 (Dec 11), WTI ~$76.37 (undated, near Dec 14, tied to Iran
+  conflict de-escalation hopes). Unusable for sizing.
+- S&P 500 futures: No today-dated premarket read surfaced. Unconfirmed.
+- VIX: No today-dated print. Stale reference: ~21-23 range Dec 8,
+  down sharply (~35% weekly) off a Nov 20 high near 36. Undated quote
+  showed 21.60. Directionally suggests vol still elevated vs. late-Oct
+  calm but off its November peak -- not confirmed for today specifically.
+- Economic calendar: **November PPI due today, Dec 15, 8:30am ET** (High
+  impact, confirmed by two calendar sources) -- same-day data risk.
+  No FOMC event today (Fed already hiked Dec 9, per carried-forward
+  note; unverified independently today). November CPI already out
+  Dec 10. No jobs release confirmed for today. Retail sales next, Dec 16.
+- Earnings before open: No today-dated calendar surfaced via WebSearch
+  fallback. Nothing actionable confirmed.
+- Sector momentum: Energy remains the clear YTD leader (+39.75% through
+  Dec 9) vs. S&P +5.57%; Communication Services lags (-5.73%). Oil & Gas
+  Refining & Marketing cited as top subsector (+118.4% YTD thru Dec 1).
+  10 of 11 sectors positive YTD. Consistent with recent entries -- Energy
+  stays the lead watchlist sector.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open
+timing and documented entry/stop/target surfaced in any sector today.
+Energy's YTD momentum is the standing thesis but still lacks a specific,
+non-extended, non-headline-dependent single name to trigger an entry.
+Today's PPI print (8:30am ET) is a reason for caution, not an entry
+trigger.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~46 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`;
+  long-running operational gap, not transient.
+- November PPI today (8:30am ET) -- binary data risk same-day; argues
+  against initiating new risk pre-market ahead of the print.
+- All oil/futures/VIX levels used above are unconfirmed or stale for
+  today specifically (WebSearch fallback found no live today-dated
+  quotes).
+- **GitHub PR merge backlog keeps growing: 47 open unmerged PRs**
+  (up from 46 on Dec 11, 43 on Dec 10) -- GraphQL-backed `gh pr
+  merge`/`gh pr create --fill` still refused for this org; this
+  routine uses the `gh api` REST workaround for its own PR, but the
+  backlog itself is unaddressed and growing session over session.
+  Needs human cleanup.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed before-open timing and documented entry/stop/target in
+any sector; (3) November PPI lands today at 8:30am ET -- no reason to
+size into new risk pre-market ahead of it; (4) Energy YTD-momentum
+thesis stands but has no specific actionable single name today; (5)
+patience > activity. Trades this week: 0/3 (zero real trades placed
+since account launch Sept 16 -- only the template marker line exists in
+the trade log).
