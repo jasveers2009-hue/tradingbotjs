@@ -464,3 +464,34 @@ longer an isolated skip. Trade log shows zero real trades placed since
 account launch on Sept 16 (only the template placeholder marker line
 exists). Recommend checking/rotating `PERPLEXITY_API_KEY` and confirming
 the pre-market/market-open routines are still firing on schedule.
+
+### Dec 17 -- EOD Snapshot (Day 65, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-16). No trades today --
+pre-market research held (dense central-bank/data day: BoE/ECB/BoJ
+decisions plus US jobless claims and housing starts; no single-name
+catalyst with confirmed before-open timing and documented entry/stop/
+target surfaced via WebSearch fallback; Perplexity still down, HTTP 401,
+unresolved since Oct 30, ~48 days). Trades this week: 0/3. **Note:** no
+EOD snapshot was logged for Dec 11, 14, 15, or 16 (4 trading days) --
+same recurring daily-summary gap pattern flagged repeatedly since Oct 21
+(most recently for the Nov 20-Dec 9 gap). Live account data
+(`balance_asof` 2026-12-16) confirms equity was unchanged at $100,000.00
+across the gap, and today's positions/orders pulls show zero activity,
+so Day P&L above is computed against the last confirmed snapshot (Dec
+10) with no P&L impact. Pre-market research logs for Dec 16 and Dec 17
+independently confirm zero open positions and no trades on those two
+days; no research-log entries exist for Dec 11, 14, or 15 to check
+directly, consistent with those routines also not having run or logged.
+Still strongly recommend human review of why daily-summary (and
+possibly other scheduled routines) keep failing to fire/commit on a
+recurring basis -- this is now a chronic, not isolated, operational
+issue. Zero real trades placed since account launch Sept 16 (~13
+weeks). Recommend checking/rotating `PERPLEXITY_API_KEY` -- 401
+unresolved for ~48 calendar days. Also flagging: GitHub PR merge
+backlog has grown to 50 open unmerged PRs per today's pre-market
+research (up from 43 on Dec 10-11) -- recommend human bulk-cleanup.
+Energy remains the clear YTD sector-momentum leader pending a
+non-extended, non-whipsaw, non-headline-dependent single-name catalyst.
