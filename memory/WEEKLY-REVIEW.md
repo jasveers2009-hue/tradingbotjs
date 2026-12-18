@@ -465,3 +465,76 @@ confirmation -- treat as directional, same caveat level as the 10/30 and
 - See memory/STRATEGY-PROPOSALS.md -- sixth escalation of the zero-deployment/catalyst-bar proposal (now weighed against both a protection week and a missed-rebound week in the same two-week span), continued escalation of the Perplexity 403 outage (now a third calendar week), and a new escalation specifically on the recurring daily-summary EOD-commit gaps.
 
 ### Overall Grade: D-
+
+## Week ending 2026-12-18
+
+**Note:** No weekly-review run landed on `main` between 2026-11-13 and
+today -- not because the routine didn't fire, but because of a GitHub
+merge-backlog failure discovered this week (see below). Weekly reviews for
+Nov 20, Nov 27, Dec 4, and Dec 11 were in fact generated (PRs #108, #120,
+#133, #143 are open on GitHub right now) but never merged to `main`, so
+this entry picks up directly from 11/13 using live Alpaca data plus
+`main`'s own (partial, backlog-affected) TRADE-LOG.md/RESEARCH-LOG.md
+history. This entry does not attempt to reconstruct or re-merge those four
+missing weeks' content -- flagged for human reconciliation, see Strategy
+Change Proposals below.
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 12/14, carried flat since launch) |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | Approx. -1.3% to -2% (best-effort synthesis, not triple-confirmed -- see note) |
+| Bot vs S&P | Approx. +1.3% to +2% (bot "won" by sitting out a down week) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+**Note on S&P figure:** Perplexity remains dead (HTTP 401, confirmed again
+this run; unresolved since Oct 30, now ~50 calendar days). WebSearch
+fallback found: S&P 500 closed Fri 12/11 at 7,066.17 (+0.28% that day,
+-3.16% that week); closed Wed 12/16 at 6,974.08 (+1.17% that day) --
+7,066.17 -> 6,974.08 is -1.30%. Thu 12/17 was reported as a down day
+("AI concentration fears weigh on markets") with no confirmed closing
+level found, and no Fri 12/18 close was available at review time (same-day
+data not yet published). The -1.3% to -2% range above extrapolates a
+continued modest down-drift from 12/17's reported tone; treat as
+directional, not a verified close-to-close number, consistent with the
+caveat level used for the 10/30, 11/06, and 11/13 entries above.
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Account/position state independently re-verified via live Alpaca pulls every session this week (Dec 14, 16, 17, 18); confirmed flat ($100,000.00, zero positions, zero orders) at week end regardless of what state `main`'s memory files showed.
+- Despite Perplexity being dead all week (HTTP 401, now ~50 calendar days unresolved), every session fell back to WebSearch per CLAUDE.md and explicitly labeled oil/futures/VIX/sector levels as unconfirmed or stale rather than fabricating a number -- discipline held through the longest research-pipeline outage of the cycle so far.
+- Correctly treated a dense, binary-event-heavy week (FOMC Dec 9, November CPI Dec 10, November PPI Dec 15, triple central-bank day Dec 17 with BoE/ECB/BoJ decisions plus US jobless claims/housing starts) as reasons to stay flat rather than size in blind.
+- When this session discovered the GitHub PR merge backlog (see below), it did not try to silently patch over the gap or fabricate missing weeks' content -- it is being surfaced here explicitly for human reconciliation.
+- Zero capital at risk meant the account was insulated from this week's broad index pullback (-1.3%+ through Wed 12/16 alone, on top of last week's -3.16%) -- the "down week coincidence" pattern that has recurred all cycle.
+
+### What Didn't Work
+- **Thirteenth consecutive week of 0% capital deployed against the 75-85% target, since account launch 9/16/2026.** Trade log shows zero real trades placed in the entire challenge window to date -- only the template placeholder marker line has ever existed in memory/TRADE-LOG.md. This is now the single most consequential fact about the account's performance, independent of any individual week's market direction.
+- **Critical operational discovery: a 52-PR (and growing) unmerged GitHub backlog is corrupting the audit trail.** Root cause (confirmed by this session's own tooling): GraphQL is refused for this GitHub org, so `gh pr create --fill` and `gh pr merge --auto --squash` -- exactly the commands STEP 7 of this routine's own prompt specifies -- fail silently every run, and the routine's `|| echo AUTO-MERGE FAILED` swallows the error without ever escalating it loudly. Dating back to Sep 23, the backlog has grown roughly monotonically: 43 PRs (Dec 10-11) -> 46 (Dec 14) -> 49 (Dec 16) -> 50 (Dec 17) -> 52 (today). At least 6 of those open PRs are entire missed weekly reviews (Oct 16 #56, Oct 30 #79, Nov 20 #108, Nov 27 #120, Dec 4 #133, Dec 11 #143) that were generated correctly but never reached `main`. This review itself will use the same `gh api -X PUT .../merge` REST workaround prior runs discovered, but that only fixes today's one PR -- the other 52 are untouched.
+- The S&P 500 week-end figure could not be pinned down to a verified close-to-close number (same recurring gap as the 10/30, 11/06, and 11/13 entries) -- WebSearch simply hasn't surfaced a same-day-published Dec 18 close at review time.
+- Research pipeline (Perplexity) has now been dead on every single call for ~50 consecutive calendar days (16+ consecutive trading sessions) with no human action taken on the standing proposal to rotate `PERPLEXITY_API_KEY`.
+- All five zero-deployment/catalyst-bar proposals (9/25, 10/2, 10/9, 10/23, 11/06, 11/13) remain unapplied, now over three months after the first one, with 13 full weeks of supporting evidence.
+
+### Key Lessons
+- The GitHub merge-backlog failure is the most important finding of this review cycle: it means the routine's own STEP 7 instructions (`gh pr create --fill` / `gh pr merge --auto --squash`) have been silently non-functional against this org's GraphQL-refused setup for potentially the entire challenge window, and the `|| echo ... || true` fallbacks in the routine prompt turned a structural failure into something that looked like routine success in each run's own summary. A silent `|| true` on a critical persistence step is itself a lesson: any step whose failure would corrupt the audit trail needs a loud failure mode, not a quiet fallback.
+- 13 weeks / ~67 sessions of zero deployment is no longer a data point to keep escalating gently -- it is the defining fact of this account's performance to date, and the catalyst-checklist-vs-mechanical-allocation decision flagged since 9/25 has still never been made by a human. Continuing to generate a seventh, eighth, ninth near-identical escalation without a decision adds no new information.
+- Live Alpaca state (equity, positions, orders) has been the only fully reliable source of truth this entire cycle -- every session that cross-checked it caught discrepancies in the memory-file audit trail. That pattern held again this week and should be treated as a standing requirement, not a one-off precaution.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- seventh escalation of the zero-deployment/catalyst-bar proposal (13 weeks of evidence), continued Perplexity-outage escalation (~50 days), and a new, high-priority operational proposal: fix the PR-merge mechanism (switch STEP 7 to `gh api` REST, as single-PR workarounds have already proven works) and reconcile the 52-PR backlog, including re-merging the 4 orphaned weekly-review PRs (Nov 20, Nov 27, Dec 4, Dec 11) so `main`'s audit trail is complete.
+
+### Overall Grade: D-
