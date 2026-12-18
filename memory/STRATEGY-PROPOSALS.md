@@ -353,3 +353,87 @@ Nov 9, and Nov 11 (each flags the preceding gap), plus this week's two new
 gaps (Nov 10, Nov 12) noted in memory/WEEKLY-REVIEW.md's 2026-11-13 entry.
 
 **Status:** pending human review (operational fix, not a rule change)
+
+## 2026-12-18 -- Proposed by weekly-review (CRITICAL operational, GitHub PR merge backlog)
+
+**Current state:** This routine's STEP 7 uses `gh pr create --fill` and
+`gh pr merge --auto --squash --delete-branch`, with `|| true` / `|| echo
+"AUTO-MERGE FAILED"` fallbacks on failure. GraphQL is refused for this
+GitHub org, and both of those commands depend on GraphQL-backed porcelain,
+so they have been failing silently on an unknown but likely large fraction
+of runs since at least Sep 23. As of today, `gh api
+repos/jasveers2009-hue/tradingbotjs/pulls?state=open` shows **52 open,
+unmerged PRs**, a count that has grown on every check this session has
+visibility into (43 on Dec 10-11, 46 on Dec 14, 49 on Dec 16, 50 on Dec 17,
+52 on Dec 18). At least 6 of these are entire weekly-review runs that were
+generated correctly but never reached `main`: #56 (Oct 16), #79 (Oct 30),
+#108 (Nov 20), #120 (Nov 27), #133 (Dec 4), #143 (Dec 11). This is why
+memory/WEEKLY-REVIEW.md on `main` jumped directly from 2026-11-13 to
+2026-12-18 in this review -- the four weeks in between were done but
+orphaned on unmerged branches.
+
+**Proposed change:** Not a TRADING-STRATEGY.md change. Two concrete asks
+for a human:
+1. Update the routine prompt's STEP 7 (in `routines/`) to merge/create PRs
+   via `gh api` REST directly (e.g. `gh api -X POST
+   repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=main` and
+   `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f
+   merge_method=squash`) instead of the GraphQL-backed `gh pr
+   create --fill` / `gh pr merge --auto`. Several individual runs since
+   Dec 10 have already proven this REST workaround lands cleanly. Also
+   replace the silent `|| true` / `|| echo` fallback with something that
+   actually surfaces a failure (e.g. a ClickUp notification), so a future
+   regression doesn't again go unnoticed for weeks.
+2. Reconcile the 52-PR backlog: at minimum, merge the 4 orphaned
+   weekly-review PRs (#108, #120, #133, #143) so the audit trail in
+   memory/WEEKLY-REVIEW.md is complete, and either merge or close the
+   remaining ~48 stale daily-run PRs (many are same-file markdown branches
+   dating back to Sep 23 and will need manual conflict resolution). This is
+   out of scope for a single automated routine run to do unsupervised --
+   flagging for a human to do directly or explicitly authorize an agent to
+   attempt.
+
+**Evidence:** `gh api repos/jasveers2009-hue/tradingbotjs/pulls?state=open
+-f per_page=100 --paginate` returns 52 open PRs as of 2026-12-18, growing
+on every prior check (43 Dec 10-11, 46 Dec 14, 49 Dec 16, 50 Dec 17, per
+memory/RESEARCH-LOG.md's own "Operational note" entries on those dates).
+Root cause (GraphQL refused for this org) confirmed directly in this
+session's own tool instructions. No trade or risk-rule impact confirmed --
+live Alpaca pulls show equity flat at $100,000.00 / 0 positions throughout
+the entire gap -- this is strictly a persistence/audit-trail integrity
+issue, but a severe and worsening one.
+
+**Status:** pending human review (operational fix, not a rule change -- recommend prioritizing this over the standing zero-deployment proposals, since it affects the reliability of every other review)
+
+## 2026-12-18 -- Proposed by weekly-review (seventh escalation, zero-deployment/catalyst-bar)
+
+**Current rule:** Same as every prior escalation since 9/25 -- Entry
+Checklist ("Specific catalyst? Sector in momentum? Stop level? Target?"),
+"never within 3% of current price," and the 75-85% deployment target. All
+six prior proposals (9/25, 10/2, 10/9, 10/23, 11/06, 11/13) remain
+unapplied.
+
+**Proposed change:** No new mechanism -- the three options from 10/23
+(apply a pending mechanism with a hard deadline; replace the discretionary
+checklist with a small mechanical starter allocation sized well under the
+20% cap; or explicitly bless current behavior and start logging
+hypothetical "what if I'd entered X" P&L) remain the live choices. This
+escalation's only new point: 13 weeks in, the account has never once
+tested whether deployed capital would outperform or underperform cash --
+every week's "win" or "loss" vs. the index has been a pure function of
+whether the index itself moved, not of the bot's own decision-making. That
+is not evidence the checklist is well-calibrated; it is the absence of a
+test. Recommend the human reviewer treat "make an explicit decision, any
+decision" as the actual ask, not "find the right threshold" -- three
+months of escalating the same unapplied proposal has not moved this
+forward on its own.
+
+**Evidence:** Thirteen consecutive weeks since launch (9/16 through
+12/14-12/18), ~67 consecutive trading sessions, 0% capital deployed
+against the 75-85% target, with Energy and Technology holding top YTD
+momentum-sector slots for virtually the entire window without ever
+converting to a qualifying single-name entry. (Four of these 13 weeks'
+individual reviews -- 11/20, 11/27, 12/4, 12/11 -- are themselves currently
+orphaned in unmerged PRs; see the PR-backlog proposal above.)
+
+**Status:** pending human review
