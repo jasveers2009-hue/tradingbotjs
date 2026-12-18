@@ -464,3 +464,25 @@ longer an isolated skip. Trade log shows zero real trades placed since
 account launch on Sept 16 (only the template placeholder marker line
 exists). Recommend checking/rotating `PERPLEXITY_API_KEY` and confirming
 the pre-market/market-open routines are still firing on schedule.
+
+### Dec 18 -- EOD Snapshot (Day 66, Friday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-17). No trades today.
+Trades this week: 0/3. Sixty-sixth consecutive session with zero positions
+since launch (~13 weeks, since Sept 16). **Note:** no EOD snapshot was
+logged for 5 trading days between Dec 10 and Dec 17 (Day 61 through Day
+65) -- same recurring daily-summary gap pattern previously flagged
+repeatedly since Oct 21, most recently for the 13-trading-day gap through
+Dec 9. Live account data (`balance_asof` 2026-12-17) confirms equity was
+unchanged at $100,000.00 across the gap, and today's orders/positions
+pulls show zero activity, so Day P&L above is computed against the last
+confirmed snapshot (Dec 10) with no P&L impact. Strongly recommend human
+review of why the daily-summary routine keeps skipping EOD commits --
+this is now a chronic, unresolved pattern spanning three-plus months.
+Trade log shows zero real trades placed since account launch on Sept 16
+(only the template placeholder marker line exists). Recommend
+checking/rotating `PERPLEXITY_API_KEY` and confirming whether the
+pre-market/market-open/midday routines ever translate research into
+trade execution.
