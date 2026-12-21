@@ -5065,3 +5065,93 @@ thesis, no major geopolitical event) -- the Perplexity outage (now ~48
 days) and PR backlog growth (now 50, fourth straight increase) are
 continuing, already-flagged operational trends, not new urgent
 developments.
+
+## 2026-12-21 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-18 --
+  stale by weekend only, confirmed live via `alpaca.sh account`)
+
+### Market Context
+- Research pipeline: Perplexity failed again (HTTP 401, curl exit 22) --
+  same dead/revoked `PERPLEXITY_API_KEY`, unresolved since Oct 30, now
+  ~52 calendar days / eighteenth+ consecutive degraded trading-day run.
+  Fell back to WebSearch per CLAUDE.md fallback rule.
+- **Gap note:** no pre-market research entry was logged for Dec 18
+  (Friday) -- last entry prior to this one is Dec 17. Same recurring
+  routine-skip pattern already flagged repeatedly for daily-summary;
+  now also observed once on pre-market. No account/position impact
+  (equity unchanged at $100,000.00, zero positions/orders both days).
+- WTI/Brent: no today-dated print surfaced via WebSearch fallback. Most
+  recent corroborated levels are from mid/late-month snippets of mixed
+  and uncertain dating (figures seen ranged widely, e.g. ~$82-115 WTI
+  depending on source/date) -- none confirmed for today. Unusable for
+  sizing.
+- S&P 500 futures: no confirmed today-dated premarket read surfaced.
+  Unconfirmed for today.
+- VIX: no confirmed Dec 21 reading. Most recent confirmed close is Dec
+  11 (~23.25, FRED), down from the Nov 20 spike peak (~35.89). Treat as
+  elevated-but-compressing, not confirmed for today specifically.
+- Economic calendar: holiday-shortened week (Dec 21-25). No CPI, PPI,
+  FOMC, or jobs report this week -- the last FOMC decision was the week
+  of Dec 7-11. Today's only confirmed US release is the November
+  National Activity Index (8:30am ET). Main data (PCE price index, Q3
+  final GDP, new home sales) lands Wed Dec 23. Markets close early
+  (1pm ET) Thu Dec 24 and are closed Fri Dec 25 (Christmas). Low
+  liquidity / thin-tape risk typical of this week.
+- Earnings before open: no company confirmed reporting before today's
+  open across available calendar sources.
+- Sector momentum: Energy remains the clear YTD leader (+39.75% YTD as
+  of Dec 9 vs +5.57% S&P 500; Oil & Gas Refining & Marketing subsector
+  +118.4% YTD through Dec 1). Communication Services lagging (-5.73%
+  YTD as of Dec 9). Consistent with prior entries' framing; no data
+  newer than ~Dec 9 surfaced.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open
+timing and documented entry/stop/target surfaced in any sector via
+WebSearch fallback. Energy's YTD momentum remains the standing thesis
+but still lacks a specific, non-extended, non-headline-dependent single
+name to trigger an entry. Holiday-shortened, data-light week argues for
+extra caution on sizing even if a name surfaces later.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~52 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`;
+  long-running operational gap, not transient.
+- Holiday-shortened week: thin liquidity, early close Dec 24, closed
+  Dec 25 -- avoid oversizing into low-volume sessions.
+- All oil/futures/VIX levels used above are unconfirmed or stale for
+  today specifically.
+- One pre-market research cycle (Dec 18) was skipped -- no P&L impact,
+  but flagging the same routine-reliability pattern already raised for
+  daily-summary.
+- **GitHub PR merge backlog continues to grow: 52 open PRs** (up from
+  50 on Dec 18, 49 on Dec 16, 46 on Dec 14) -- fifth consecutive
+  increase. GraphQL-backed porcelain merge/create still refused for
+  this org; routines use the `gh api` REST workaround for their own PR
+  only. Needs human bulk-cleanup.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed before-open timing and documented entry/stop/target in
+any sector; (3) holiday-shortened, data-light week with thin-liquidity
+risk -- no reason to size into new risk pre-open; (4) Energy YTD-momentum
+thesis stands but has no specific actionable single name today; (5)
+patience > activity. Trades this week: 0/3. Zero real trades placed
+since account launch Sept 16 (~14 weeks) -- only the template marker
+line exists in the trade log. Notification: not sending a ClickUp ping
+today per the routine's narrowed criteria (no held position below -7%,
+no broken thesis, no major geopolitical event) -- the Perplexity outage
+(now ~52 days) and PR backlog growth (now 52, fifth straight increase)
+are continuing, already-flagged operational trends, not new urgent
+developments.
