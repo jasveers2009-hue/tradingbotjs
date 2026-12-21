@@ -486,3 +486,19 @@ Trade log shows zero real trades placed since account launch on Sept 16
 checking/rotating `PERPLEXITY_API_KEY` and confirming whether the
 pre-market/market-open/midday routines ever translate research into
 trade execution.
+
+### Dec 21 -- EOD Snapshot (Day 67, Monday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-18). No trades today.
+Trades this week: 0/3. Sixty-seventh consecutive session with zero
+positions since launch (~13.5 weeks, since Sept 16). No gap this time --
+last confirmed snapshot (Dec 18) is the prior trading day. Trade log
+still shows zero real trades placed since account launch on Sept 16
+(only the template placeholder marker line exists). Perplexity pipeline
+status not re-verified this run (EOD workflow does not call it);
+recommend continuing to check/rotate `PERPLEXITY_API_KEY` during the
+pre-market workflow. Energy and Technology remain the top-momentum
+watchlist sectors pending a non-extended, non-whipsaw,
+non-headline-dependent single-name catalyst.
