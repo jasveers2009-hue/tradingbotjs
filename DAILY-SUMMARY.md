@@ -423,3 +423,15 @@ Trades: 0 (W:0 / L:0 / open:0)
 Best: N/A  Worst: N/A
 Strategy proposals this week: 2 (7th zero-deployment escalation + CRITICAL: 52-PR GitHub merge backlog, incl. 4 orphaned weekly reviews)
 Grade: D-
+
+---
+## 2026-12-22 20:16 UTC (fallback -- no notification channel configured)
+EOD Dec 22
+Portfolio: $100,000.00 (0.0% day, 0.0% phase)
+Cash: $100,000.00 (100%)
+Trades today: none
+Open positions: none
+Trades this week: 0/3
+Gap flagged: no snapshot for Dec 21 (Mon) -- chronic daily-summary skip pattern, 3+ months
+Perplexity 401 still unresolved (recheck key)
+Tomorrow: await pre-market research for a documented single-name catalyst
