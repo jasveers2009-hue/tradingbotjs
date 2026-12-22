@@ -5065,3 +5065,98 @@ thesis, no major geopolitical event) -- the Perplexity outage (now ~48
 days) and PR backlog growth (now 50, fourth straight increase) are
 continuing, already-flagged operational trends, not new urgent
 developments.
+
+## 2026-12-22 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-21)
+
+### Market Context
+- Research pipeline: Perplexity failed again (HTTP 401, curl exit 22) on
+  all queries -- same dead/revoked `PERPLEXITY_API_KEY`, unresolved since
+  Oct 30, now ~53 calendar days / chronic multi-week outage continuing
+  from prior entries. Fell back to WebSearch per CLAUDE.md fallback rule.
+- WTI/Brent: No today-dated print surfaced. Most recent dated point is
+  stale Oct 21 (Brent ~$110.74); an undated commodity.com snippet shows
+  WTI ~$79.78 with no date confidence. Unusable for sizing.
+- S&P 500 futures: No today-dated premarket read surfaced. Most recent
+  confirmed point is Dec 15 (Mar'27 futures ~7,077.75, +0.33%). Separately
+  confirmed: a Nvidia-led rally on Dec 17 lifted S&P 500 +3.2% and Nasdaq
+  +4.1% in a single session, following a sharp prior tech/semis selloff
+  (Nvidia reportedly traded ~50% below its October record close at the
+  low). This is a high-volatility, recently-whipsawed tech/semis tape,
+  not a stable setup.
+- VIX: No confirmed Dec 22 reading. Most recent confirmed cluster:
+  FRED Dec 8 close 21.83 (23.26 prior day). 2026 high was 35.89 (Nov 20).
+  Not confirmed for today specifically.
+- Economic calendar: Only confirmed US item today is Conference Board
+  Consumer Confidence (Dec) at 10:00 ET, consensus 101.8 vs prior 103.3.
+  No CPI/PPI/FOMC/jobs data today. Personal income/spending (Nov) slated
+  for tomorrow (Dec 23). Holiday-shortened week with thinning liquidity
+  into Christmas.
+- Earnings before open: No confirmed before-open reporter found for
+  today via available calendars.
+- Sector momentum: Energy remains the clear YTD leader (~39.75% YTD as of
+  Dec 9 vs ~5.57% for the S&P 500; Oil & Gas Refining & Marketing
+  subsector +118.4% YTD through Dec 1). Communication Services remains
+  the weakest YTD (-5.73% as of Dec 9) but showed a recent rotation signal
+  (+3.36% trailing month). November itself was mixed, with Info Tech and
+  Energy posting the sector's steepest declines that month -- momentum is
+  not clean or one-directional right now, especially in tech/semis given
+  the Nvidia-driven swings above.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open
+timing and a documented entry/stop/target surfaced in any sector via
+WebSearch fallback. Energy's YTD momentum thesis stands but still lacks a
+specific, non-extended, non-headline-dependent single name. Tech/semis
+just round-tripped a severe selloff (Nvidia ~-50% from October highs at
+the low) into a sharp 1-day, Nvidia-led rally (Dec 17) -- too extended/
+whipsaw-prone right now to chase per the entry checklist.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~53 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`;
+  long-running operational gap, not transient.
+- Tech/semis volatility: a ~50%-from-highs selloff in Nvidia followed by
+  a single-session +3.2% S&P / +4.1% Nasdaq rally (Dec 17) signals an
+  unstable, headline-driven tape in the sector -- argues against chasing
+  momentum there right now.
+- Holiday-shortened week with thinning liquidity into Christmas.
+- All oil/futures/VIX levels used above are unconfirmed or stale for
+  today specifically.
+- **GitHub PR merge backlog continues to grow: 55 open unmerged PRs**
+  (up from 50 on Dec 17) -- fifth consecutive increase. GraphQL-backed
+  porcelain merge/create still refused for this org; routines use the
+  `gh api` REST workaround for their own PR only. Needs human
+  bulk-cleanup.
+
+### Operational note -- PR merge backlog (carried forward, escalating further)
+`gh api .../pulls?state=open` shows **55 open PRs**, up from 50 (Dec 17),
+49 (Dec 16), 46 (Dec 14), and 43 (Dec 10-11) -- confirms this is an
+unattended, growing backlog, not noise.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed before-open timing and documented entry/stop/target in
+any sector; (3) tech/semis just whipsawed from a ~50%-from-highs selloff
+into a single-day +3-4% index rally -- too extended/unstable to chase;
+(4) Energy YTD-momentum thesis stands but has no specific actionable
+single name today; (5) holiday-thinned liquidity into Christmas argues
+for extra caution; (6) patience > activity. Trades this week: 0/3. Zero
+real trades placed since account launch Sept 16 (~14 weeks) -- only the
+template marker line exists in the trade log. Notification: not sending
+a ClickUp ping today per the routine's narrowed criteria (no held
+position below -7%, no broken thesis, no major geopolitical event) --
+the Perplexity outage (now ~53 days) and PR backlog growth (now 55,
+fifth straight increase) are continuing, already-flagged operational
+trends, not new urgent developments.
