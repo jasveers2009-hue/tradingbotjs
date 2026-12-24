@@ -506,3 +506,18 @@ Strongly recommend human review of why the daily-summary routine keeps
 skipping EOD commits on a chronic basis, and of why pre-market/market-open/
 midday routines have never translated into a single executed trade in
 over 13 weeks of live-paper operation.
+
+### Dec 24 -- EOD Snapshot (Day 70, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-23). No trades today.
+Trades this week: 0/3. Seventieth consecutive session with zero positions
+since launch (~13.5 weeks, since Sept 16). Day P&L computed against the
+last confirmed snapshot (Dec 23), equity unchanged at $100,000.00. Trade
+log still shows zero real trades placed since account launch on Sept 16
+(only the template placeholder marker line exists). Repeating prior
+recommendation: human review of why pre-market/market-open/midday
+routines have never translated research into an executed trade in over
+13 weeks of live-paper operation, and of the still-unresolved Perplexity
+pipeline issue last flagged Nov 19.
