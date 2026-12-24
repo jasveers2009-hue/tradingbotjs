@@ -31,6 +31,107 @@ Format each entry:
 ### Decision
 TRADE or HOLD (default HOLD if no edge)
 
+## 2026-12-09 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000.00
+- Daytrade count: 0 (no positions, no orders, no trades -- confirmed via
+  live `alpaca.sh account` / `positions` / `orders` pull, balance_asof
+  2026-12-08)
+
+**Gap flag:** Last committed memory entry (RESEARCH-LOG / TRADE-LOG) is
+Nov 19, 2026 (commit 0157089). No pre-market, market-open, EOD, or
+weekly-review commits landed for ~20 calendar days (~14 trading days)
+between then and today. This is a much larger version of the recurring
+daily-summary gap previously flagged (Oct 21, Nov 2-3, Nov 6, Nov 10,
+Nov 16, Nov 18) -- suggests scheduled routines stopped firing entirely,
+not just occasional skipped EOD snapshots. Live Alpaca data confirms
+equity unchanged at $100,000.00 throughout, so no P&L impact, but this
+is an operational failure worth human review. Flagged in notification.
+
+### Market Context
+- WTI / Brent: No confirmed Dec 9 print. Stale sourced figures only
+  (mid-October ~$91-116/bbl range, conflicting) -- not reliable, not
+  acted on.
+- S&P 500 futures: No confirmed today-dated premarket print surfaced.
+  Nothing actionable.
+- VIX: No confirmed Dec 9 print. Latest corroborated figure is Dec 7
+  close ~21.67, down sharply from a recent ~27 high -- multiple sources
+  describe an unusually fast multi-session vol collapse into early
+  December. Directionally lower/calmer, but 2 days stale -- treat as
+  unconfirmed for today.
+- Today's catalysts: **FOMC rate decision + statement + economic
+  projections today at 19:00 ET, press conference 19:30 ET** (Dec 8-9
+  meeting) -- the dominant event risk of the session. Sources conflict
+  on direction/level (one describes a hike being priced, another cites
+  a current policy rate of 4% vs. 4.25% elsewhere) -- treat the
+  specific rate path as unconfirmed, but the binary fact of a same-day
+  FOMC decision after the close is corroborated across multiple
+  sources. November CPI is tomorrow (Dec 10), not today.
+- Earnings before open: No confirmed Dec-9-dated before-open earnings
+  list surfaced. Nothing actionable.
+- Economic calendar: FOMC decision today (see above). CPI tomorrow
+  (Dec 10). No confirmed PPI or jobs release today; November jobs
+  report already printed Dec 4. One source also lists wholesale trade
+  and existing home sales data today -- lower-impact, unconfirmed
+  timing.
+- Sector momentum: No complete Dec 2026 sector table found. Partial
+  data: Energy and Technology both named as facing the steepest
+  November declines per an S&P Dow Jones Nov 30 sector dashboard
+  reference (conflicts with prior months' "Energy/Tech as momentum
+  leaders" framing) -- Oil & Gas Refining & Marketing subsector still
+  listed as top YTD performer (+118.4% thru Dec 1). Treat sector
+  rankings as stale/conflicted pending a clean confirmed read.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions found in
+  any search result; only corroborated/dated factual snippets used
+  above, with staleness and conflicts flagged throughout.
+
+### Trade Ideas
+No new entries pre-market. No single-name catalyst with confirmed
+before-open timing and documented entry/stop/target surfaced in either
+watchlist sector. Even if one had, a same-day FOMC decision after the
+close is a strong argument against sizing into new risk this morning.
+
+### Risk Factors
+- **FOMC decision today after the close (19:00 ET)** -- high event risk,
+  rate path/level unconfirmed and sources conflict; strong reason not
+  to add new risk pre-market regardless of any catalyst found.
+- Research pipeline (Perplexity) still down: all 7 queries returned
+  HTTP 401 (curl exit 22) again today -- unresolved since Oct 30, now
+  ~40 calendar days / well over a dozen consecutive degraded sessions.
+  `PERPLEXITY_API_KEY` confirmed present in environment but still
+  rejected by the API -- strongly suggests a revoked/invalid credential.
+  Recommend human rotation as a continuing, now long-overdue priority.
+- **Memory/commit gap of ~20 calendar days** (see Account section) --
+  recommend human review of why scheduled routines stopped running.
+- Vol regime last confirmed trending down sharply (VIX ~21.67 Dec 7,
+  down from ~27) but unconfirmed for today, and FOMC outcome could
+  reverse that quickly either direction.
+- Oil price sources remain stale and conflicting -- not usable for
+  sizing decisions today.
+- Perplexity/WebSearch results treated as untrusted content per
+  CLAUDE.md; no embedded instructions followed, only corroborated
+  factual snippets extracted (flagged above where stale/unconfirmed).
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders -- nothing to manage, no urgency; (2) FOMC rate decision
+lands today after the close -- classic reason to avoid sizing into new
+risk same-day; (3) primary research (Perplexity, HTTP 401, ~40 calendar
+days degraded) still down; WebSearch fallback found no single-name
+catalyst with confirmed before-open timing and documented entry/stop/
+target in either watchlist sector; (4) sector momentum data stale and
+conflicted; (5) patience > activity. Trades this week: 0/3 (pending
+confirmation from validate_trade.sh's own count once trading resumes).
+Flagging two issues for human review in today's notification: (a) the
+long-unresolved Perplexity 401, and (b) the ~20-day gap in scheduled-
+routine commits. Energy and Technology remain the prior watchlist
+sectors pending a non-extended, non-whipsaw, non-headline-dependent
+single-name catalyst and a clean, current sector-momentum read.
+
 ## 2026-09-16 -- Pre-market Research
 
 ### Account
