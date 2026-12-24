@@ -5254,3 +5254,85 @@ position below -7%, no broken thesis, no major geopolitical event) --
 the Perplexity outage (now ~54 days) is a continuing, already-flagged
 trend, and the PR backlog news is a positive reversal, not an urgent
 one.
+
+## 2026-12-24 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Daytrade count: 0 (no positions, no orders; balance_asof 2026-12-23)
+
+### Market Context
+- Research pipeline: Perplexity failed again (HTTP 401, curl exit 22) --
+  same dead/revoked `PERPLEXITY_API_KEY`, unresolved since Oct 30, now
+  ~55 calendar days. Fell back to WebSearch per CLAUDE.md fallback rule.
+  WebSearch again returned mostly stale/undated results for market-level
+  queries today -- flagged per-item below.
+- WTI/Brent: No today-dated print surfaced. Most recent dated snippet is
+  Oct 28 (Brent ~$115 / WTI ~$102); one undated commodity.com quote
+  ~$83/bbl carries no date confidence. Unusable for sizing.
+- S&P 500 futures: No today-dated premarket read surfaced. Unusable for
+  sizing.
+- VIX: No confirmed Dec 24 reading. Most recent confirmed dated point:
+  Dec 18 close 17.39 (down sharply from 25.40 on Dec 15, lowest close
+  since Nov 4) -- suggests a calmer vol regime heading into today, but
+  not confirmed for today specifically.
+- Market structure today: Dec 24 is a US holiday-shortened session
+  (early close ~1:00pm ET per one calendar source); markets closed
+  Dec 25. One narrow economic release today -- weekly jobless claims at
+  8:30am ET, described by one source as "timely but too small to move
+  much." No CPI/PPI/jobs report scheduled today (next CPI already
+  printed Dec 10; next payrolls report not until Jan 8, 2027 per one
+  calendar). Not independently confirmed against BLS schedule.
+- Earnings before open: No confirmed before-open reporter found for
+  today -- holiday week, light reporting consistent with prior entries.
+- Sector momentum: No new read beyond Dec 9 data (carried forward again).
+  Energy still clear YTD leader (~39.75% vs ~5.57% S&P 500; Oil & Gas
+  Refining & Marketing subsector +118.4% YTD through Dec 1), Communication
+  Services weakest (-5.73%). No fresher sector update surfaced.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed before-open
+timing and a documented entry/stop/target surfaced in any sector today.
+Energy's YTD momentum thesis stands but still lacks a specific,
+non-extended single name to trigger an entry. Holiday-shortened,
+thin-liquidity session argues against initiating new risk regardless.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~55 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`;
+  long-running operational gap, not transient.
+- WebSearch fallback again underperformed for market-level queries
+  (oil, futures, VIX) -- no same-day data, only stale/undated snippets.
+  Today's research is lower-confidence than usual on both paths.
+- Holiday-shortened session (early close today, closed tomorrow) --
+  thin liquidity, wider spreads, higher noise-to-signal in any intraday
+  move; not a day to initiate new positions on thin confirmation.
+- Weekly jobless claims at 8:30am ET is the one scheduled data point;
+  low expected market impact per source commentary, but unconfirmed
+  against BLS directly.
+
+### Operational note -- PR merge backlog
+`gh api .../pulls?state=open` shows **30 open PRs** today, unchanged
+from Dec 23 (first flat reading after a sharp drop from 55 on Dec 22).
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2) both
+Perplexity and WebSearch fallback produced thin/stale data again today --
+insufficient confidence to size into anything new; (3) holiday-shortened,
+thin-liquidity session (early close today, closed tomorrow) is not a
+setup for new risk; (4) Energy YTD-momentum thesis stands but has no
+specific actionable single name today; (5) patience > activity. Trades
+this week: 0/3. Zero real trades placed since account launch Sept 16
+(~14 weeks) -- only the template marker line exists in the trade log.
+Notification: not sending a ClickUp ping today per the routine's
+narrowed criteria (no held position below -7%, no broken thesis, no
+major geopolitical event) -- the Perplexity outage (now ~55 days) is a
+continuing, already-flagged trend, and the flat PR count is routine, not
+urgent.
