@@ -5347,3 +5347,44 @@ position below -7%, no broken thesis, no major geopolitical event) --
 the Perplexity outage (now ~54 days) is a continuing, already-flagged
 trend, and the PR backlog news is a positive reversal, not an urgent
 one.
+
+## 2026-12-25 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-24)
+- Daytrade count: 0
+
+### Market Context
+- **US markets (NYSE/NASDAQ/bond market) are CLOSED today -- Christmas
+  Day, a fixed annual federal holiday.** No equity trading session
+  exists today; this closure was already flagged in the Dec 23 pre-market
+  entry ("Dec 25 closed"). No premarket futures, no sector/catalyst
+  research is actionable since there is no session to trade into.
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on test
+  query -- same unresolved `PERPLEXITY_API_KEY` issue flagged continuously
+  since Oct 30, now ~56 calendar days. Did not burn further Perplexity or
+  WebSearch calls on market-data queries today since there is no session
+  to apply them to; will resume full research ahead of the next open
+  (Monday 2026-12-28 pre-market).
+- No held positions -- no ticker-specific news check applicable.
+
+### Trade Ideas
+None. No market session today -- nothing to enter or size.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~56 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`
+  before the next trading session.
+- Zero real trades placed since account launch Sept 16 (~14.5 weeks).
+
+### Decision
+**HOLD -- market closed.** No trades, no research needed beyond account
+confirmation: (1) markets closed for Christmas, no session exists today;
+(2) zero open positions/orders -- nothing to manage; (3) Perplexity still
+down, noted for resolution before Monday's open. Trades this week: 0/3.
+Notification: not sent -- nothing urgent (no held position, no broken
+thesis, no geopolitical event; market closure itself is routine and
+already anticipated).
