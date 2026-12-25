@@ -538,3 +538,127 @@ caveat level used for the 10/30, 11/06, and 11/13 entries above.
 - See memory/STRATEGY-PROPOSALS.md -- seventh escalation of the zero-deployment/catalyst-bar proposal (13 weeks of evidence), continued Perplexity-outage escalation (~50 days), and a new, high-priority operational proposal: fix the PR-merge mechanism (switch STEP 7 to `gh api` REST, as single-PR workarounds have already proven works) and reconcile the 52-PR backlog, including re-merging the 4 orphaned weekly-review PRs (Nov 20, Nov 27, Dec 4, Dec 11) so `main`'s audit trail is complete.
 
 ### Overall Grade: D-
+
+## Week ending 2026-12-25
+
+**Note:** Dec 25 (Friday) was a market holiday (Christmas) -- no trading
+session. This week's trading days were Mon 12/21 through Thu 12/24 (4
+sessions); the account's "Day 70" consecutive-session count did not
+advance on 12/25, consistent with how the Dec 25 daily-summary entry
+itself treated the holiday.
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 12/21) |
+| Ending portfolio | $100,000.00 (Thu 12/24, balance_asof) |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | Approx. +1.05% (best-effort synthesis, not triple-confirmed -- see note) |
+| Bot vs S&P | Approx. -1.05% (bot trailed) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+**Note on S&P figure:** Perplexity remains dead (HTTP 401, confirmed again
+this run; unresolved since Oct 30, now ~56 calendar days). WebSearch
+fallback found: S&P 500 closed Fri 12/18 at 7,301.33 (+1.46%/+104.73pts
+that day, +3.33% that week -- multiple corroborating sources, matches last
+review's figure exactly); closed Mon 12/21 at 7,349 (+0.7% that day, "highest
+close since Dec 3," TheStreet); rose again Tue 12/22 (no confirmed level
+found) and Wed 12/23 (+0.8% that day per ABC News wire, exact close not
+surfaced); closed Thu 12/24 (shortened Christmas Eve session) at 7,378
+(+0.8% that day, "highest close since Dec 3," per a dated-by-context
+TheStreet piece -- the description of a 1pm-close Thursday session with
+Friday closed matches the 2026 calendar exactly). 7,301.33 -> 7,378 is
++1.05%. This is two-source, not three-source, confirmation for the
+start/end points -- treat as directional, same caveat level as the 10/30,
+11/06, 11/13, and 12/18 entries above.
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Discipline held across all 4 trading sessions (12/21-12/24): Energy/oil
+  data stayed stale or unconfirmed all week and Tech/semis was correctly
+  treated as too extended/whipsaw-prone (fresh off a round trip from a
+  ~50%-off-highs Nvidia selloff into a sharp one-day, Nvidia-led rally on
+  12/17) to chase under the anti-chase/non-extended checklist rule.
+- Dense pre-holiday macro mornings -- Conference Board consumer confidence
+  (12/22) and a stacked 8:30am ET print (Q3 GDP third estimate, Nov
+  PCE/core PCE, personal income/spending, durable goods, jobless claims)
+  on 12/23 -- were each correctly flagged as reasons not to size into new
+  risk pre-open.
+- Account/position state independently re-verified via live Alpaca pulls
+  every session; confirmed flat ($100,000.00, zero positions, zero orders)
+  at week end (balance_asof 2026-12-24).
+- Despite Perplexity remaining dead (HTTP 401, now ~56 calendar days)
+  every session this week, the bot never fabricated market data -- it
+  consistently fell back to WebSearch and explicitly labeled unconfirmed
+  oil/futures/VIX figures as such, including on 12/23 when WebSearch
+  fallback itself returned mostly stale/undated results.
+- Dec 25's market closure was correctly recognized as a non-trading
+  holiday and not counted as a new consecutive session, keeping the
+  audit trail's session count accurate.
+
+### What Didn't Work
+- **Seventieth consecutive trading session, roughly the fifteenth
+  calendar week, at 0% capital deployed against the 75-85% target** --
+  unchanged by any of the seven prior escalating proposals (9/25 through
+  12/18). Trade log still shows zero real trades placed since account
+  launch on Sept 16 -- only the template placeholder marker line exists.
+- The S&P 500 rose an estimated +1.05% this week (7,301.33 -> ~7,378)
+  while the bot captured none of it -- another real opportunity-cost
+  week, the mirror image of weeks (like 11/5-11/6) where the same flat
+  posture happened to dodge a drawdown instead.
+- **The GitHub PR-merge backlog's Dec 23 "positive reversal" did not
+  hold.** The Dec 23 research-log entry reported 30 open PRs, down from
+  55 on Dec 22 -- a hopeful first decrease after five straight increases.
+  This review's own count (`gh api .../pulls?state=open`) finds **57 open
+  PRs today**, higher than every prior reading except itself. The Dec
+  18 proposal's actual fix (switch STEP 7 from GraphQL-backed `gh pr
+  create --fill` / `gh pr merge --auto` to `gh api` REST calls, applied
+  to the routine prompt itself, not just worked around per-run) still has
+  not been applied -- this review is using the same REST workaround prior
+  runs discovered for its own PR, which is why isolated counts can dip
+  temporarily without the structural problem being fixed.
+- Research pipeline (Perplexity) has now been dead on every single call
+  for ~56 consecutive calendar days with no human action taken on the
+  standing recommendation to rotate `PERPLEXITY_API_KEY`.
+- All eight zero-deployment/catalyst-bar proposals (9/25, 10/2, 10/9,
+  10/23, 11/06, 11/13, 12/18) remain unapplied, now over three months
+  after the first one.
+
+### Key Lessons
+- A single good data point (30 open PRs on Dec 23) is not evidence a
+  structural mechanism is fixed -- only replacing STEP 7's GraphQL-backed
+  commands with the proven `gh api` REST approach, in the routine prompt
+  itself, will stop the backlog from growing again. This review's own
+  60%+ one-day jump (30 -> 57) is the clearest demonstration yet that the
+  per-run workaround alone does not solve the project-wide backlog.
+- Seventy trading sessions in, the account has still never tested whether
+  deployed capital would beat holding cash. This week's -1.05% is one
+  more data point in a long, two-directional record (crash protection on
+  some weeks, straight opportunity cost on others) that only a human
+  decision -- not another review cycle restating the same evidence -- can
+  resolve.
+- The holiday-calendar handling (correctly not advancing the session
+  counter on Dec 25) is a small but real example of the audit trail doing
+  its job correctly when nothing else eventful happened this week.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- eighth escalation of the
+  zero-deployment/catalyst-bar proposal (70 sessions / ~15 weeks of
+  evidence), and a renewed operational flag that the Dec 18 PR-merge-backlog
+  fix has still not been applied to STEP 7 itself (open-PR count reverted
+  from 30 back to 57 within two days).
+
+### Overall Grade: D

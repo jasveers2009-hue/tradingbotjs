@@ -437,3 +437,36 @@ individual reviews -- 11/20, 11/27, 12/4, 12/11 -- are themselves currently
 orphaned in unmerged PRs; see the PR-backlog proposal above.)
 
 **Status:** pending human review
+
+## 2026-12-25 -- Proposed by weekly-review (PR merge backlog fix still not applied -- regression evidence)
+
+**Current state:** The Dec 18 proposal above asked for STEP 7 (in
+`routines/`) to be switched from GraphQL-backed `gh pr create --fill` /
+`gh pr merge --auto --squash` to `gh api` REST calls, in the routine
+prompt itself, plus a loud failure mode to replace the silent `|| true`
+fallback. As of this review, that fix has not been applied: the routine
+prompt this session received still specifies the GraphQL-backed commands
+verbatim. This session, like prior ones since Dec 10, worked around it for
+its own PR only, via the `gh api -X PUT .../merge` REST call.
+
+**Evidence this is still unresolved, not improving:** The open-PR count
+fluctuated sharply this week: 55 (Dec 22) -> **30 (Dec 23, reported as a
+"positive reversal")** -> **57 (today, Dec 25)**. The Dec 23 dip was not a
+sign the structural problem was fixed -- it reverted to a new high within
+two days. A per-run REST workaround can occasionally bring the count down
+(e.g. if a human or another session manually merged some backlog PRs
+between Dec 22 and Dec 23) without the routine's own STEP 7 changing, so
+the backlog resumes growing on the very next run. This is the same root
+cause flagged Dec 18, now with direct evidence that a one-off improvement
+doesn't hold without the prompt-level fix.
+
+**Proposed change:** Same two asks as Dec 18 -- (1) edit the routine
+prompt's STEP 7 to use `gh api` REST for PR create/merge, with a failure
+mode that notifies rather than silently falling through; (2) reconcile the
+remaining backlog (57 open PRs as of today, including this week's own
+unmerged pre-market/market-open/EOD PRs: #155, #156, #157, #159, #162).
+No change to TRADING-STRATEGY.md.
+
+**Status:** pending human review (reiterating Dec 18's recommendation to
+prioritize this over the zero-deployment proposals, since an unreliable
+merge path affects the integrity of every other review and log)
