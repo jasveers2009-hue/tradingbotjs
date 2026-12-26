@@ -521,3 +521,18 @@ recommendation: human review of why pre-market/market-open/midday
 routines have never translated research into an executed trade in over
 13 weeks of live-paper operation, and of the still-unresolved Perplexity
 pipeline issue last flagged Nov 19.
+
+### Dec 25 -- EOD Snapshot (Market Holiday, Friday -- no session)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull). `balance_asof` is still 2026-12-23, confirming
+markets were closed for the Christmas Day holiday -- no trading session
+occurred, so this is not counted as a new consecutive trading day (still
+Day 70 / seventy sessions since launch). No trades today. Trades this
+week: 0/3. Trade log still shows zero real trades placed since account
+launch on Sept 16. **Notes:** Routine no-op holiday snapshot. Repeating
+prior recommendation: human review of why pre-market/market-open/midday
+routines have never translated research into an executed trade in over
+13 weeks of live-paper operation, and of the still-unresolved Perplexity
+pipeline issue last flagged Nov 19.
