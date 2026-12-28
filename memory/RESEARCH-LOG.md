@@ -5295,3 +5295,84 @@ down, noted for resolution before Monday's open. Trades this week: 0/3.
 Notification: not sent -- nothing urgent (no held position, no broken
 thesis, no geopolitical event; market closure itself is routine and
 already anticipated).
+
+## 2026-12-28 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-25)
+- Daytrade count: 0
+
+### Market Context
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on all seven
+  queries -- same unresolved `PERPLEXITY_API_KEY` issue, continuously
+  flagged since Oct 30, now ~59 calendar days. Fell back to WebSearch per
+  CLAUDE.md fallback rule for all seven.
+- **Last confirmed close (Dec 24, half-day, pre-Christmas):** Dow 50,539.15
+  (+0.86%), S&P 500 7,430.93 (+0.71%, highest close in 6 weeks), Nasdaq
+  ~25,187 (+0.6%) -- advancers led decliners ~7:1. Driver cited: a
+  six-month extension of the US-China trade truce. Markets closed Dec 25
+  (Christmas); today (Dec 28, Monday) is the first session back.
+- **VIX: closed 14.82 on Dec 24** -- down ~59% over five weeks from the
+  Nov 20 high close of 35.89 (per 24/7 Wall St.; single-source, not
+  cross-checked). Fear gauge now at multi-month lows alongside index
+  highs -- a complacency/low-vol-melt-up setup, not a risk-off one.
+- WTI/Brent: no Dec-dated print surfaced; most recent dated figures are
+  Oct 28 (Brent ~$115, WTI ~$101.65). Unusable for sizing today.
+- No today-dated premarket futures read surfaced.
+- Economic calendar: last week of the year, generally described as light
+  on catalysts (Trading Economics "Week Ahead" preview). No CPI/PPI/FOMC
+  surfaced for this week. No confirmed jobs-report date found for this
+  week specifically.
+- Earnings before open: none scheduled today per financecalendar.com;
+  typical for this blackout-adjacent week.
+- Sector momentum: conflicting mid-year vs. later snapshots (Energy led
+  most of the year, Tech staged a comeback in H2 on AI-spending
+  enthusiasm); no clean up-to-date single-sector read for Dec. Treat
+  prior Energy-leadership thesis as directionally still live but stale.
+- No held positions -- no ticker-specific news check applicable.
+- Operational: GitHub open PR count still 30 (unchanged from Dec 23),
+  holding after the prior five-week increase and the Dec 22->23 drop.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed timing and a
+documented entry/stop/target surfaced. The broad backdrop (record highs,
+VIX nine-handle-adjacent at 14.82, no fresh economic/earnings catalysts
+this holiday week) argues against chasing strength into thin year-end
+liquidity rather than for a specific entry.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~59 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`.
+- Low-VIX / record-high combination (14.82 VIX vs. index highs) is a
+  classic complacency setup -- a reversal or vol spike could be sharp if
+  it comes, even though nothing points to one today specifically.
+- Year-end holiday-thinned liquidity (last week of Dec) can exaggerate
+  moves on light volume.
+- No confirmed oil or futures print and a thin economic calendar reduce
+  data-driven conviction for any new entry today.
+- Zero real trades placed since account launch Sept 16 (~103 calendar
+  days / ~14.7 weeks) -- only the template marker line exists in the
+  trade log.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed timing and documented entry/stop/target; (3) market just
+closed at/near records on a US-China trade-truce tailwind with VIX at
+multi-month lows -- extended/complacent backdrop, not a fresh setup to
+chase; (4) light holiday-week economic/earnings calendar gives no
+near-term data catalyst; (5) patience > activity. Trades this week: 0/3.
+Zero real trades placed since account launch Sept 16 (~14.7 weeks) --
+only the template marker line exists in the trade log. Notification: not
+sending a ClickUp ping today per the routine's narrowed criteria (no held
+position below -7%, no broken thesis, no major geopolitical event) -- the
+Perplexity outage (now ~59 days) is a continuing, already-flagged
+operational trend, and the record-high/low-VIX backdrop, while worth
+flagging in the log, is not itself an urgent development.
