@@ -467,3 +467,15 @@ Trades: 0 (W:0 / L:0 / open:0)
 Best: N/A  Worst: N/A
 Strategy proposals this week: 2 (8th zero-deployment escalation; PR-backlog fix still unapplied, 30->57 PRs in 2 days)
 Grade: D
+
+---
+## 2026-12-29 20:16 UTC (fallback -- no notification channel configured)
+EOD Dec 29
+Portfolio: $100,000.00 (0.0% day, 0.0% phase)
+Cash: $100,000.00 (100%)
+Trades today: none
+Open positions: none
+Note: 72nd consecutive zero-position session (~15wk since Sept 16). 1-day
+gap (Dec 28) in EOD logging, same chronic pattern since Oct 21. Perplexity
+API down ~60 days per research log -- likely root cause of zero trades.
+Tomorrow: pre-market scan; hold pending a documented catalyst.

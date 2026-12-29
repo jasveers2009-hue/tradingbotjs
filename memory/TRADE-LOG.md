@@ -536,3 +536,23 @@ prior recommendation: human review of why pre-market/market-open/midday
 routines have never translated research into an executed trade in over
 13 weeks of live-paper operation, and of the still-unresolved Perplexity
 pipeline issue last flagged Nov 19.
+
+### Dec 29 -- EOD Snapshot (Day 72, Tuesday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-28). No trades today.
+Trades this week: 0/3. Seventy-second consecutive session with zero
+positions since launch (~15 weeks, since Sept 16). **Note:** no EOD
+snapshot was logged for 1 trading day (Dec 28, Monday) -- same recurring
+daily-summary gap pattern flagged repeatedly since Oct 21. Live account
+data (`balance_asof` 2026-12-28) confirms equity was unchanged at
+$100,000.00 across the gap, so Day P&L above is computed against the
+last confirmed snapshot (Dec 24) with no P&L impact. Trade log still
+shows zero real trades placed since account launch on Sept 16 (only the
+template placeholder marker line exists). Per the pre-market research log,
+the Perplexity API has now been down for ~60 days, which is the primary
+driver of the zero-trade streak (no catalyst-confirmed setups to validate
+against the strategy's documented-catalyst rule). Repeating prior
+recommendation: human review of the ~60-day Perplexity outage and of why
+the daily-summary routine keeps skipping EOD commits on a chronic basis.
