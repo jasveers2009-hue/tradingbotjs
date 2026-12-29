@@ -5376,3 +5376,72 @@ position below -7%, no broken thesis, no major geopolitical event) -- the
 Perplexity outage (now ~59 days) is a continuing, already-flagged
 operational trend, and the record-high/low-VIX backdrop, while worth
 flagging in the log, is not itself an urgent development.
+
+## 2026-12-29 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-28)
+- Daytrade count: 0
+
+### Market Context
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on all seven
+  queries -- same unresolved `PERPLEXITY_API_KEY` issue, continuously
+  flagged since Oct 30, now ~60 calendar days. Fell back to WebSearch per
+  CLAUDE.md fallback rule for all seven.
+- No today-dated (Dec 29) premarket futures, VIX, or oil print surfaced --
+  WebSearch kept returning Dec 29, **2025** results instead of 2026.
+  Most recent confirmed 2026 data: VIX closed 16.71 on Dec 23 (down from
+  the Nov 20 high close of 35.89); S&P 500 closed 7,430.93 on Dec 24
+  (highest close in 6 weeks, +0.71%), on a US-China trade-truce tailwind;
+  oil last dated print Oct 28 (Brent ~$115, WTI ~$101.65) -- stale,
+  unusable for sizing.
+- Earnings before open: none surfaced for today; typical for this
+  year-end blackout-adjacent week.
+- Economic calendar: no CPI/PPI/FOMC/jobs release surfaced for this
+  holiday-shortened last week of the year.
+- Sector momentum: Energy still YTD leader (+39.75% as of Dec 9) vs.
+  Communication Services weakest (-5.73%); a Dec 25 piece flags Tech as
+  the only sector down this quarter, dragging the broader market --
+  Energy-leadership thesis still directionally live but no fresh
+  single-name catalyst attached to it today.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed timing and a
+documented entry/stop/target surfaced. Stale/missing same-day data
+(futures, VIX, oil) further reduces conviction for sizing into anything
+today.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~60 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`.
+- Record-high index / multi-month-low VIX combination (per last confirmed
+  prints, Dec 23-24) is a classic complacency setup -- no today-dated
+  confirmation, but nothing suggests this has reversed.
+- Last trading week of the year: thin holiday liquidity can exaggerate
+  moves on light volume; no CPI/PPI/jobs catalysts this week.
+- Zero real trades placed since account launch Sept 16 (~104 calendar
+  days / ~14.9 weeks) -- only the template marker line exists in the
+  trade log.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed timing and documented entry/stop/target, and could not
+even confirm today-dated futures/VIX/oil levels; (3) last confirmed
+backdrop (near-record S&P, multi-month-low VIX) is extended/complacent,
+not a fresh setup to chase; (4) thin year-end holiday liquidity with no
+economic catalysts this week; (5) patience > activity. Trades this week:
+0/3. Zero real trades placed since account launch Sept 16 (~14.9 weeks)
+-- only the template marker line exists in the trade log. Notification:
+not sending a ClickUp ping today per the routine's narrowed criteria (no
+held position below -7%, no broken thesis, no major geopolitical event)
+-- the Perplexity outage (now ~60 days) is a continuing, already-flagged
+operational trend with no new development.
