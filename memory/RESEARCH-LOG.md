@@ -5538,3 +5538,84 @@ not sending a ClickUp ping today per the routine's narrowed criteria (no
 held position below -7%, no broken thesis, no major geopolitical event)
 -- the Perplexity outage (now ~60 days) is a continuing, already-flagged
 operational trend with no new development.
+
+## 2026-12-30 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-29)
+- Daytrade count: 0
+
+### Market Context
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on the first
+  query -- same unresolved `PERPLEXITY_API_KEY` issue, continuously
+  flagged since Oct 30, now ~61 calendar days. Fell back to WebSearch per
+  CLAUDE.md fallback rule for all seven queries.
+- No today-dated (Dec 30) futures, VIX, or oil print surfaced -- search
+  index lag persists. Most recent confirmed 2026 data: VIX closed 16.71
+  on Dec 23, down from the Nov 20 high close of 35.89; a Dec 25 piece
+  reports the VIX fell 59% over five weeks, the biggest five-week drop on
+  weekly closes since 1990 -- confirms the low-vol/complacency backdrop
+  already flagged, no reversal signal. Oil last dated print still Oct 28
+  (Brent ~$115.11, WTI ~$101.65) -- stale, unusable for sizing.
+- A Dec 28-dated market wrap says stocks finished modestly lower heading
+  into New Year's week, no earnings of note that day, citing chip-sector
+  headwinds; a separate undated headline fragment ("Santa Claus rally
+  slowed by chip headwinds, Cuba strike") references a possible
+  geopolitical/labor item -- unconfirmed date and no corroborating
+  source found. Flagged as unverified, not actionable.
+- Earnings before open: none substantive surfaced for today; Dec 29 saw
+  a heavy post-holiday slate (106 before-open reports) per Earnings
+  Whispers, consistent with year-end clearing rather than a Dec 30
+  specific catalyst.
+- Economic calendar: confirmed holiday-week quiet -- no CPI/PPI/jobs
+  release found for today; next FOMC decision is Jan 27, 2027 per CME
+  Group. No scheduled macro catalyst today.
+- Sector momentum: Energy still the consistent 2026 YTD leader (Oil & Gas
+  Refining & Marketing subsector +118.4% YTD through Dec 1 per First
+  Trust); Communication Services and Consumer Discretionary remain the
+  weakest as of early Dec. No fresh single-name catalyst attached to the
+  Energy-leadership thesis today.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed timing and a
+documented entry/stop/target surfaced. Stale/missing same-day data
+(futures, VIX, oil) and an unverified geopolitical headline fragment
+further reduce conviction for sizing into anything today.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~61 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`.
+- Low-VIX / near-record-index complacency setup continues (VIX's biggest
+  5-week drop since 1990, confirmed through Dec 25) -- no reversal signal
+  yet, but worth monitoring given the magnitude of the move.
+- Unconfirmed "Cuba strike" headline fragment surfaced in search results
+  -- undated, uncorroborated, treated as untrusted/unverified; no action
+  taken on it.
+- Last trading week of the year: thin holiday liquidity, no scheduled
+  macro catalysts.
+- Zero real trades placed since account launch Sept 16 (~105 calendar
+  days / ~15 weeks) -- only the template marker line exists in the trade
+  log.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed timing and documented entry/stop/target, and could not
+confirm today-dated futures/VIX/oil levels; (3) confirmed backdrop (VIX's
+historic 5-week collapse, near-record S&P) is extended/complacent, not a
+fresh setup to chase; (4) thin year-end holiday liquidity with no
+scheduled economic catalysts; (5) patience > activity. Trades this week:
+0/3. Zero real trades placed since account launch Sept 16 (~15 weeks) --
+only the template marker line exists in the trade log. Notification: not
+sending a ClickUp ping today per the routine's narrowed criteria (no held
+position below -7%, no broken thesis, no major geopolitical event) -- the
+Perplexity outage (now ~61 days) and the unconfirmed Cuba headline
+fragment (unverifiable, not actionable) don't meet the urgency bar.
