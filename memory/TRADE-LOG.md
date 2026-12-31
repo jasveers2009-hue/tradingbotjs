@@ -571,3 +571,18 @@ Repeating prior recommendation: human review of the ~60+ day Perplexity
 outage (primary blocker on catalyst-confirmed setups) and of why
 pre-market/market-open/midday routines have never translated into a
 single executed trade in over 15 weeks of live-paper operation.
+
+### Dec 31 -- EOD Snapshot (Day 74, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** $0.00 (0.00%) | **Phase P&L:** $0.00 (0.00%)
+
+No open positions, no open orders (confirmed via live `alpaca.sh account` /
+`positions` / `orders` pull, balance_asof 2026-12-30). No trades today.
+Trades this week: 0/3. Seventy-fourth consecutive session with zero
+positions since launch (~15.5 weeks, since Sept 16). Day P&L computed
+against the last confirmed snapshot (Dec 30), equity unchanged at
+$100,000.00. Trade log still shows zero real trades placed since account
+launch on Sept 16 (only the template placeholder marker line exists).
+Repeating prior recommendation: human review of the ~60+ day Perplexity
+outage (primary blocker on catalyst-confirmed setups) and of why
+pre-market/market-open/midday routines have never translated into a
+single executed trade in over 15 weeks of live-paper operation.
