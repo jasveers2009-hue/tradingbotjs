@@ -491,3 +491,7 @@ Trades this week: 0/3
 Day 73, zero positions since Sept 16 launch (~15 wks)
 Blocker: Perplexity API down ~60+ days, no catalyst-confirmed setups
 Tomorrow: continue pre-market scan, check Perplexity status
+
+---
+## 2026-12-31 12:04 UTC (fallback -- no notification channel configured)
+Pre-market 2026-12-31: HOLD, 0 positions. Confirmed US strike on Cuba (Dec 28) w/ escalation risk (Trump warned of 'overwhelming attack' if Cuba retaliates) -- contained so far, no portfolio exposure. Perplexity still down ~62d. No actionable single-name catalyst.

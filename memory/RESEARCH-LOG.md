@@ -5619,3 +5619,104 @@ sending a ClickUp ping today per the routine's narrowed criteria (no held
 position below -7%, no broken thesis, no major geopolitical event) -- the
 Perplexity outage (now ~61 days) and the unconfirmed Cuba headline
 fragment (unverifiable, not actionable) don't meet the urgency bar.
+
+## 2026-12-31 -- Pre-market Research
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-30)
+- Daytrade count: 0
+
+### Market Context
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on the first
+  query -- same unresolved `PERPLEXITY_API_KEY` issue, continuously
+  flagged since Oct 30, now ~62 calendar days. Fell back to WebSearch per
+  CLAUDE.md fallback rule for all queries.
+- **Confirmed geopolitical event (no longer just an unverified
+  fragment):** US conducted a precision military strike on a Cuban
+  military facility on Dec 28, 2026. Multiple corroborating sources
+  (Reuters/The National, Newsquawk, CityAM, Kalkine, investinglive).
+  Initial reaction: Nasdaq-100 futures -0.92%, S&P 500 futures -0.46%,
+  Dow futures -0.27% (Dec 28 premarket); cruise line and airline names
+  among the weakest. Analyst consensus: contained so far, more headline
+  risk than macro risk, smaller than the Iran-war disruption -- but
+  Trump warned of an "overwhelming attack" if Cuba retaliates, so
+  escalation risk is live into year-end/new-year. No current positions
+  exposed (0 holdings), so no immediate portfolio action, but flagging
+  as a real, dated risk factor (upgraded from "unverified" in the Dec 30
+  entry).
+- No today-dated (Dec 31) futures/VIX/oil closing print surfaced --
+  search index lag persists, consistent with the pattern flagged since
+  Oct. Most recent found data: Brent ~$90.63 / WTI ~$80.97 as of Dec 28;
+  oil on track for its steepest annual drop since 2020 per multiple wire
+  reports. VIX: no Dec 31 close found; most recent reads put it in the
+  mid-teens (~15.5-16) in the final days of December, down sharply from
+  the ~36 November spike -- consistent with the historic 5-week collapse
+  already flagged in the Dec 30 entry. S&P 500 futures: no Dec 31 print
+  found; last confirmed was Dec 29 modestly lower on rising bond yields.
+- Earnings before open: no Dec 31-dated calendar surfaced; nearest found
+  was the heavy Dec 29 post-holiday slate (106 before-open). Consistent
+  with a thin, earnings-light final session of the year.
+- Economic calendar: weekly jobless claims at 8:30am ET is the one
+  confirmed Dec 31 release (routine, low market-moving weight). No
+  CPI/PPI/FOMC today -- next FOMC is Jan 27, 2027. December FOMC minutes
+  were released Dec 30.
+- Sector momentum: data is stale/mid-year in most sources (Tech led H1
+  2026 at +27.28% vs S&P +10.25%; Energy +20.90% H1 but reportedly
+  stalled by late May and down ~17.6% QTD through Dec 4 per First Trust --
+  conflicting with the Dec 30 entry's "Energy still YTD leader" framing,
+  so sector leadership looks like it rotated/faded late in the year and
+  is no longer a clean, current momentum signal). No fresh December
+  sector dashboard found. Not a reliable basis for a momentum-based entry
+  today.
+- No held positions -- no ticker-specific news check applicable.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None actionable. No single-name catalyst with confirmed timing and a
+documented entry/stop/target surfaced. Sector momentum data is stale and
+now internally conflicting (Energy leadership claim vs. reported H2
+fade), oil/VIX/futures lack a same-day print, and the live Cuba
+escalation risk argues against initiating new exposure into a thin,
+illiquid, last-session-of-the-year print.
+
+### Risk Factors
+- Perplexity research pipeline dead for ~62 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`.
+- **US-Cuba military conflict risk (new, confirmed):** Dec 28 US strike
+  on Cuba; Trump warned of an "overwhelming attack" if Cuba retaliates.
+  Contained so far but genuine escalation risk heading into year-end/new
+  year with thin holiday liquidity that could amplify any headline.
+- Low-VIX / post-spike-collapse backdrop continues (mid-teens, down from
+  ~36 in November) -- no reversal signal yet.
+- Sector-momentum data now internally conflicting (Energy "YTD leader"
+  per Dec 1 data vs. a reported ~17.6% Energy QTD decline through Dec 4)
+  -- not reliable for a momentum-based entry until resolved with current
+  data.
+- Last trading day of the year: thin holiday liquidity, no scheduled
+  macro catalysts beyond routine jobless claims.
+- Zero real trades placed since account launch Sept 16 (~106 calendar
+  days / ~15.1 weeks) -- only the template marker line exists in the
+  trade log.
+
+### Decision
+**HOLD.** No trades pre-market. Rationale: (1) zero open positions, zero
+open orders (confirmed live) -- nothing to manage, no urgency; (2)
+Perplexity still down, WebSearch fallback found no single-name catalyst
+with confirmed timing and documented entry/stop/target; (3) the Cuba
+strike is now confirmed but contained per analyst consensus, with no
+current holdings exposed -- live escalation risk is a reason for caution,
+not a reason to chase a directional trade; (4) sector-momentum signal
+(Energy) is now internally conflicting across sources and not a clean
+basis for sizing; (5) thin year-end holiday liquidity, last session of
+the year; (6) patience > activity. Trades this week: 0/3. Zero real
+trades placed since account launch Sept 16 (~15.1 weeks) -- only the
+template marker line exists in the trade log. Notification: sending a
+ClickUp ping today -- the Cuba strike has moved from "unverified
+fragment" to a confirmed, multi-sourced geopolitical event with a live
+escalation warning, which meets the routine's own notification bar even
+with zero portfolio exposure.
