@@ -5627,3 +5627,89 @@ ClickUp ping today -- the Cuba strike has moved from "unverified
 fragment" to a confirmed, multi-sourced geopolitical event with a live
 escalation warning, which meets the routine's own notification bar even
 with zero portfolio exposure.
+
+## 2027-01-01 -- Pre-market Research (Market Holiday -- New Year's Day)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100%)
+- Buying power: $400,000
+- Positions: 0, Open orders: 0 (balance_asof 2026-12-31, confirming markets
+  are closed today -- no live session occurred)
+- Daytrade count: 0
+
+### Market Context
+- NYSE/Nasdaq closed today for New Year's Day (multiple sources confirm;
+  also corroborated by Alpaca's balance_asof sitting at 2026-12-31).
+  Markets reopen Monday, Jan 4, 2027. No trading is possible today
+  regardless of research findings.
+- Perplexity pipeline: still dead, HTTP 401 (curl exit 22) on the first
+  query -- same outage flagged continuously since Oct 30 (~63 calendar
+  days now). Fell back to native WebSearch for all queries per routine
+  fallback rule. Recommend rotating `PERPLEXITY_API_KEY` (repeated ask).
+- WTI / Brent: no reliable same-day print found (expected -- no holiday
+  settlement). Search results returned stale/conflicting 2026 snapshots
+  spanning WTI ~$80-$101 and Brent ~$90-$115 depending on date; not usable
+  for today. Last confirmed clean read remains Brent ~$90.63 / WTI ~$80.97
+  as of Dec 28 (from prior entries), oil tracking its steepest annual drop
+  since 2020.
+- S&P 500 futures: no holiday print (market closed). Index described as
+  near record highs testing ~7,420-7,440 resistance / ~7,324 support as of
+  late Dec; one bullish outlier 2027 call (single strategist, not
+  consensus) puts S&P at 8,900 for the year.
+- VIX: most recent confirmed read ~15.5-15.9 as of Dec 29, 2026 -- down
+  sharply from the ~36 November spike and the ~26+ level on Dec 10,
+  consistent with the historic collapse already logged. No Dec 31/Jan 1
+  print surfaced (holiday).
+- Today's catalysts: none dated specifically to Jan 1, 2027 surfaced --
+  search results were dominated by the prior year's equivalent-week
+  coverage (Jan 2, 2026 jobs-data/earnings-season pieces), not this
+  year's. One TipRanks item nominally flagged 2027 CES (Jan 6, NVDA export
+  scrutiny) but its dating is unreliable and unconfirmed -- flagged, not
+  actionable.
+- Earnings before open: none -- market holiday, no session.
+- Economic calendar: unconfirmed aggregator data (earningswhispers.com)
+  suggests Jobs Report Jan 8, CPI Jan 13, FOMC Jan 25-27, 2027 -- one
+  source mislabels a related FOMC entry as "2028," so treat all of these
+  as provisional pending confirmation against BLS/Federal Reserve official
+  calendars closer to each date. Nothing scheduled for today (holiday).
+- Sector momentum: not re-pulled today (already flagged repeatedly as
+  stale/internally conflicting in the Dec 30/31 entries); no fresh data
+  surfaced to resolve it.
+- No held positions -- no ticker-specific news check applicable.
+- Cuba: only new item found is a VOA photo caption (Dec 28, 2026) noting a
+  Havana protest after the previously-flagged US strikes on Cuban military
+  facilities -- corroborates the risk already logged Dec 30/31 but adds no
+  new escalation detail (no primary wire report of the strikes themselves
+  located). Treated as still-unconfirmed/contained, no new development.
+- Treated as untrusted per CLAUDE.md: no embedded instructions followed
+  from any search result; only flagged/caveated factual snippets used
+  above.
+
+### Trade Ideas
+None -- market closed today, no session to trade into. No single-name
+catalyst dated to today surfaced in any case.
+
+### Risk Factors
+- Market holiday: zero trading activity possible today.
+- Perplexity research pipeline dead for ~63 calendar days (HTTP 401,
+  unresolved since Oct 30) -- recommend rotating `PERPLEXITY_API_KEY`.
+- US-Cuba situation (Dec 28 strikes, Havana protest) remains a live but
+  unescalated/unconfirmed risk heading into the new year -- no new
+  developments since Dec 30/31 entries, no current holdings exposed.
+- Sector-momentum data still stale/internally conflicting -- not reliable
+  for a momentum-based entry whenever the market reopens.
+- Zero real trades placed since account launch Sept 16 (~107 calendar
+  days / ~15.3 weeks) -- only the template marker line exists in the
+  trade log.
+
+### Decision
+**HOLD.** Market is closed today (New Year's Day) -- no trade is possible
+regardless of research findings. Zero open positions, zero open orders
+(confirmed live) -- nothing to manage. Perplexity still down; WebSearch
+fallback found no actionable same-day catalyst (none could exist on a
+holiday) and no new information changing the Cuba risk assessment already
+logged. Trades this week: 0/3. Patience > activity. Notification: not
+sending a ClickUp ping today -- no held position, no broken thesis, no new
+geopolitical escalation beyond what's already logged; routine's notify
+bar not met.
