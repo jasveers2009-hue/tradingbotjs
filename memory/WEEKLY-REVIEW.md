@@ -662,3 +662,129 @@ start/end points -- treat as directional, same caveat level as the 10/30,
   from 30 back to 57 within two days).
 
 ### Overall Grade: D
+
+## Week ending 2027-01-01
+
+**Note:** Jan 1 (Friday) was a market holiday (New Year's Day) -- no
+trading session. This week's trading days were Mon 12/28 through Thu
+12/31 (4 sessions).
+
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 (Mon 12/28) |
+| Ending portfolio | $100,000.00 (Thu 12/31, balance_asof) |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | Approx. -1.3% to -2% (best-effort synthesis, not triple-confirmed -- see note) |
+| Bot vs S&P | Approx. +1.3% to +2% (bot "won" by sitting out a down week) |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A |
+
+**Note on S&P figure:** Perplexity remains dead (HTTP 401, confirmed
+again this run; unresolved since Oct 30, now ~63 calendar days).
+WebSearch fallback found: S&P 500 closed Thu 12/24 (Christmas Eve,
+half-day) at 7,430.93 (+0.71% that day); fell to 7,418.97 on Mon 12/28
+(single-source, -0.16%); fell further to 7,393.40 on Tue 12/29 (AP,
+-0.34%, "second straight decline"); fell again to 7,331.44 on Wed 12/30
+(-0.8%, "fourth consecutive monthly loss," "third straight day" down).
+No same-day-published Thu 12/31 close was found at review time, but
+multiple wire recaps describe the final session of the year as another
+down day continuing the streak. 7,430.93 -> 7,331.44 (last confirmed
+print) is already -1.34%; treating Thursday as flat-to-slightly-down
+puts the week in the -1.3% to -2% range used above. Two-to-three-source
+confirmation on each leg, no single source for the full week --
+treat as directional, same caveat level as the 10/30, 11/06, 11/13,
+12/18, and 12/25 entries above.
+
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| -- | -- | -- | -- | -- |
+| None -- zero trades placed this week | | | | |
+
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| -- | -- | -- | -- | -- |
+| None | | | | |
+
+### What Worked
+- Discipline held across all 4 sessions (12/28-12/31): Energy's oil levels
+  stayed stale/unusable for sizing all week, and sector-momentum data
+  itself was flagged as internally conflicting (Dec 30's "Energy still
+  YTD leader" framing vs. Dec 31's reported ~17.6% Energy QTD decline) --
+  correctly treated as not a reliable basis for a momentum entry rather
+  than picked to confirm a trade.
+- The bot correctly escalated a real, confirmed geopolitical event instead
+  of staying silent: the Dec 28 US strike on a Cuban military facility
+  was flagged as "unverified" on Dec 30, then correctly upgraded to
+  "confirmed, multi-sourced" on Dec 31 once multiple corroborating
+  sources (Reuters/The National, Newsquawk, CityAM, Kalkine,
+  investinglive) existed, and a ClickUp notification was sent that day
+  per the routine's own escalation-risk criteria -- even with zero
+  portfolio exposure.
+- Despite Perplexity remaining dead (HTTP 401, now ~63 calendar days)
+  every session this week, the bot never fabricated market data -- every
+  pre-market entry explicitly labeled oil/futures/VIX/sector figures as
+  unconfirmed or stale and fell back to WebSearch per CLAUDE.md.
+- Account/position state independently re-verified via live Alpaca pulls
+  every session; confirmed flat ($100,000.00, zero positions, zero
+  orders) at week end (balance_asof 2026-12-31).
+- Zero capital at risk meant the account was fully insulated from a real,
+  continuing index decline this week (S&P 500 down an estimated 1.3-2%,
+  its fourth/fifth consecutive losing session by Dec 30) layered on top
+  of a live, escalating geopolitical risk (Cuba) -- the kind of week
+  where a directional bet into either the index drop or the Cuba
+  headline risk could easily have gone wrong either way.
+
+### What Didn't Work
+- **Sixteenth consecutive week, 74th-ish consecutive trading session
+  (holidays excluded), 0% capital deployed against the 75-85% target.**
+  Trade log still shows zero real trades placed since account launch
+  Sept 16 -- only the template placeholder marker line exists.
+- Two more EOD-snapshot gaps this week: no EOD entry was committed for
+  Mon 12/28 or Thu 12/31 (both normal trading days) -- the same chronic
+  daily-summary gap pattern flagged in nearly every review since Oct 21,
+  still completely unresolved more than two months later.
+- **The GitHub PR-merge backlog kept growing, confirming the Dec 18/25
+  proposals' root-cause diagnosis firsthand.** This review's own count
+  (`gh api .../pulls?state=open`) finds **60 open PRs today**, up from 57
+  on Dec 25 -- a new high. More directly: this review's own scheduled-task
+  prompt, received this run, still specifies the unfixed, GraphQL-backed
+  `gh pr create --fill` / `gh pr merge --auto --squash` commands verbatim
+  in STEP 7 -- first-hand confirmation that the Dec 18 fix (switch to
+  `gh api` REST in the routine prompt itself) has still not been applied,
+  three review cycles after it was first proposed.
+- Research pipeline (Perplexity) has now been dead on every single call
+  for ~63 consecutive calendar days with no human action taken on the
+  standing recommendation to rotate `PERPLEXITY_API_KEY`.
+- All nine zero-deployment/catalyst-bar proposals (9/25 through 12/18)
+  remain unapplied, now well over three months after the first one, with
+  16 full weeks of supporting evidence.
+
+### Key Lessons
+- This review's own prompt arriving with the unfixed STEP 7 commands is
+  the clearest evidence yet that a per-run `gh api` REST workaround
+  (used again this review, for this week's own PR) does not substitute
+  for actually editing the routine's stored prompt -- the backlog will
+  keep setting new highs every few weeks until a human applies the edit
+  directly, not just approves the proposal in principle.
+- The Cuba-strike handling this week is a good template for the
+  escalation-risk framework generally: treat an unverified fragment as
+  noise, but re-check it each session and upgrade to a notification the
+  moment it's multi-sourced and confirmed, even with zero exposure.
+- 16 weeks in, the account has still never tested deployed capital against
+  the benchmark in either direction with real P&L. The question is no
+  longer "is there enough evidence" -- nine escalating proposals across
+  three-plus months is more evidence than any single-rule change normally
+  gets -- it's whether a human decision is still pending on this file.
+
+### Strategy Change Proposals This Week
+- See memory/STRATEGY-PROPOSALS.md -- ninth escalation of the
+  zero-deployment/catalyst-bar proposal (16 weeks of evidence), renewed
+  and strengthened PR-merge-backlog escalation (60 open PRs, new high,
+  plus direct confirmation the routine prompt itself is still unfixed),
+  and a continued flag on the chronic EOD-snapshot gaps (12/28, 12/31).
+
+### Overall Grade: D
