@@ -470,3 +470,78 @@ No change to TRADING-STRATEGY.md.
 **Status:** pending human review (reiterating Dec 18's recommendation to
 prioritize this over the zero-deployment proposals, since an unreliable
 merge path affects the integrity of every other review and log)
+
+## 2027-01-01 -- Proposed by weekly-review (ninth escalation, zero-deployment/catalyst-bar)
+
+**Current rule:** Entry Checklist ("Specific catalyst? Sector in
+momentum? Stop level? Target?"), "never within 3% of current price," and
+the 75-85% deployment target, unchanged since account launch.
+
+**Proposed change:** No new mechanism -- same two non-mutually-exclusive
+options raised 10/2 and reiterated in every review since: (a) loosen the
+catalyst bar's strictness (e.g. accept a same-day pullback-to-level setup
+instead of requiring a fresh, non-extended single-name catalyst every
+morning), or (b) introduce a small mechanical starter-position allocation
+(e.g. a minimum-deployment floor below which the bot must act on the
+best-available momentum name even without a fresh catalyst) so the
+75-85% target and the catalyst bar stop being mutually exclusive in
+practice. A human must pick (a), (b), both, or explicitly affirm the
+current zero-deployment outcome is acceptable -- continuing to re-flag
+the same gap without a decision adds no new information at this point.
+
+**Evidence:** 16 consecutive weeks, ~74 trading sessions (holidays
+excluded) since launch (9/16), 0% capital deployed every single session.
+This week alone the index moved an estimated -1.3% to -2% while the bot
+captured none of it (the ninth time since 9/25 that a real week-over-week
+move -- in either direction -- passed through a flat account untested).
+
+**Status:** pending human review (ninth consecutive cycle flagging this;
+see 9/25, 10/2, 10/9, 10/23, 11/06, 11/13, 12/18 above for prior evidence)
+
+## 2027-01-01 -- Proposed by weekly-review (PR merge backlog -- new high, routine prompt confirmed still unfixed)
+
+**Current state:** The Dec 18 proposal asked for STEP 7 (in `routines/`)
+to be switched from GraphQL-backed `gh pr create --fill` / `gh pr merge
+--auto --squash` to `gh api` REST calls, in the routine prompt itself,
+plus a loud failure mode to replace the silent `|| true` fallback. This
+review has direct, first-hand confirmation the fix has not been applied:
+the scheduled-task prompt received by this very session still specifies
+the unfixed GraphQL-backed commands verbatim in STEP 7. This session
+again worked around it for its own PR only via the `gh api -X PUT
+.../merge` REST call.
+
+**Evidence this is still unresolved and getting worse, not better:** The
+open-PR count (`gh api .../pulls?state=open`) was 57 on Dec 25; it is
+**60 today**, a new high. Three reviews in a row (12/18, 12/25, 1/1) have
+now confirmed the same root cause with escalating evidence, and a
+per-run REST workaround on one PR at a time cannot keep pace with a
+backlog that grows roughly every run.
+
+**Proposed change:** Unchanged from Dec 18/25 -- (1) edit the routine
+prompt's STEP 7 to use `gh api` REST for PR create/merge, with a failure
+mode that notifies rather than silently falling through (this is now
+strictly necessary, not optional: every week it's deferred adds another
+handful of unmerged PRs); (2) reconcile the current 60-PR backlog. No
+change to TRADING-STRATEGY.md.
+
+**Status:** pending human review (third consecutive escalation of this
+operational issue; the fix is mechanical and has already been proven to
+work per-PR by every review since Dec 10 -- it only needs to be applied
+to the stored prompt itself)
+
+## 2027-01-01 -- Proposed by weekly-review (operational, chronic EOD-snapshot gaps continue)
+
+**Current state:** Two more EOD-snapshot gaps this week (Mon 12/28, Thu
+12/31, both normal trading days), continuing the same daily-summary gap
+pattern flagged in nearly every review since 10/21 (Oct 21, Nov 2-3, Nov
+6, Nov 10, Nov 16, Nov 18, the 13-day Nov 20-Dec 9 gap, Dec 10-17, Dec
+18-22, Dec 28, Dec 31). Live Alpaca pulls have confirmed no P&L impact
+each time, but the audit trail itself remains structurally incomplete.
+
+**Proposed change:** No strategy-rule change. Recommend a human check
+whether the daily-summary scheduled task/trigger is firing reliably, and
+whether its own failure mode (if the commit step errors) is silent the
+same way STEP 7's PR-merge fallback was found to be.
+
+**Status:** pending human review (same recurring flag, now spanning
+roughly 3.5 months)
