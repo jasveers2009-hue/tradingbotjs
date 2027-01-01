@@ -495,3 +495,14 @@ Tomorrow: continue pre-market scan, check Perplexity status
 ---
 ## 2026-12-31 12:04 UTC (fallback -- no notification channel configured)
 Pre-market 2026-12-31: HOLD, 0 positions. Confirmed US strike on Cuba (Dec 28) w/ escalation risk (Trump warned of 'overwhelming attack' if Cuba retaliates) -- contained so far, no portfolio exposure. Perplexity still down ~62d. No actionable single-name catalyst.
+
+---
+## 2027-01-01 20:16 UTC (fallback -- no notification channel configured)
+EOD Jan 1
+Portfolio: $100,000.00 (0.0% day, 0.0% phase)
+Cash: $100,000.00 (100%)
+Trades today: none (market holiday)
+Open positions: none
+Note: no snapshot logged for Dec 31 (gap) - equity confirmed flat
+Zero trades since launch Sept 16 (~15 wks). Perplexity outage ongoing.
+Tomorrow: resume normal pre-market/market-open routines
